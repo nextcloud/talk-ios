@@ -57,6 +57,8 @@ import SDWebImage
     }
 
     public func setGroupAvatar() {
+        self.currentRequest?.cancel()
+
         if let image = AvatarManager.shared.getGroupAvatar(with: self.traitCollection.userInterfaceStyle) {
             self.setImage(image, for: .normal)
         }
@@ -83,6 +85,8 @@ import SDWebImage
     // MARK: Thread avatars
 
     public func setThreadAvatar(forThread thread: NCThread) {
+        self.currentRequest?.cancel()
+
         if let image = AvatarManager.shared.getThreadAvatar(for: thread, with: self.traitCollection.userInterfaceStyle) {
             self.setImage(image, for: .normal)
         }
