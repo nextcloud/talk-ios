@@ -544,6 +544,21 @@ public enum NCExternalSignalingSendMessageStatus {
         self.send(message: messageDict, withCompletionBlock: nil)
     }
 
+    func sendControlMessage(_ data: [AnyHashable: Any], toSessionId sessionId: String) {
+        let messageDict: [AnyHashable: Any] = [
+            "type": "control",
+            "control": [
+                "recipient": [
+                    "type": "session",
+                    "sessionid": sessionId
+                ],
+                "data": data
+            ]
+        ]
+
+        self.send(message: messageDict, withCompletionBlock: nil)
+    }
+
     func sendSendOfferMessage(withSessionId sessionId: String, andRoomType roomType: String) {
         let messageDict: [AnyHashable: Any] = [
             "type": "message",
