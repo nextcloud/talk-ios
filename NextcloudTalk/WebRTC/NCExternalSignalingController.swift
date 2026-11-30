@@ -785,9 +785,10 @@ public enum NCExternalSignalingSendMessageStatus {
     }
 
     func messageReceived(messageDict: [AnyHashable: Any]) {
-        guard let dataDict = messageDict["data"] as? [AnyHashable: Any],
-              let messageType = dataDict["type"] as? String
-        else { return }
+        guard let dataDict = messageDict["data"] as? [AnyHashable: Any] else { return }
+
+        // Control messages (e.g. forceMute) have no type
+        let messageType = dataDict["type"] as? String
 
         if messageType == "message",
            let payload = dataDict["payload"] as? [String: Any],
