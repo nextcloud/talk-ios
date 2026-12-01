@@ -467,3 +467,115 @@ class SharedLocationCell: SharedItemTableViewCell {
         }
     }
 }
+
+// MARK: - Links
+
+class SharedLinkCell: SharedItemTableViewCell {
+
+    static let identifier = "SharedLinkCell"
+
+    private static let thumbnailSize: CGFloat = 56
+
+    private(set) var link: String?
+
+    private let thumbnailView: UIImageView = {
+        let imageView = UIImageView()
+        imageView.contentMode = .scaleAspectFill
+        imageView.clipsToBounds = true
+        imageView.layer.cornerRadius = 8.0
+        imageView.backgroundColor = .tertiarySystemFill
+        return imageView
+    }()
+
+    private let linkIconView: UIImageView = {
+        let imageView = UIImageView(image: UIImage(systemName: "link"))
+        imageView.contentMode = .scaleAspectFit
+        imageView.tintColor = .secondaryLabel
+        return imageView
+    }()
+
+    private let linkLabel: UILabel = {
+        let label = UILabel()
+        label.font = .preferredFont(forTextStyle: .subheadline)
+        label.adjustsFontForContentSizeCategory = true
+        label.textColor = .secondaryLabel
+        label.lineBreakMode = .byTruncatingMiddle
+        return label
+    }()
+
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
+        super.init(style: style, reuseIdentifier: reuseIdentifier)
+
+        self.detailLabel.numberOfLines = 1
+
+        let labelStack = UIStackView(arrangedSubviews: [self.titleLabel, self.linkLabel, self.detailLabel])
+        labelStack.axis = .vertical
+        labelStack.spacing = 2
+
+        self.contentView.addSubview(self.thumbnailView)
+        self.thumbnailView.addSubview(self.linkIconView)
+        self.contentView.addSubview(labelStack)
+
+        for view in [self.thumbnailView, self.linkIconView, labelStack] {
+            view.translatesAutoresizingMaskIntoConstraints = false
+        }
+
+        NSLayoutConstraint.activate([
+            self.thumbnailView.leadingAnchor.constraint(equalTo: self.contentView.layoutMarginsGuide.leadingAnchor),
+            self.thumbnailView.centerYAnchor.constraint(equalTo: self.contentView.centerYAnchor),
+            self.thumbnailView.widthAnchor.constraint(equalToConstant: Self.thumbnailSize),
+            self.thumbnailView.heightAnchor.constraint(equalToConstant: Self.thumbnailSize),
+            self.thumbnailView.topAnchor.constraint(greaterThanOrEqualTo: self.contentView.topAnchor, constant: 10),
+
+            self.linkIconView.centerXAnchor.constraint(equalTo: self.thumbnailView.centerXAnchor),
+            self.linkIconView.centerYAnchor.constraint(equalTo: self.thumbnailView.centerYAnchor),
+            self.linkIconView.widthAnchor.constraint(equalToConstant: 24),
+            self.linkIconView.heightAnchor.constraint(equalToConstant: 24),
+
+            labelStack.leadingAnchor.constraint(equalTo: self.thumbnailView.trailingAnchor, constant: 14),
+            labelStack.trailingAnchor.constraint(equalTo: self.contentView.layoutMarginsGuide.trailingAnchor),
+            labelStack.centerYAnchor.constraint(equalTo: self.contentView.centerYAnchor),
+            labelStack.topAnchor.constraint(greaterThanOrEqualTo: self.contentView.topAnchor, constant: 10)
+        ])
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    override func prepareForReuse() {
+        super.prepareForReuse()
+
+        self.link = nil
+        self.thumbnailView.sd_cancelCurrentImageLoad()
+        self.thumbnailView.image = nil
+        self.linkIconView.isHidden = false
+    }
+
+    /// Without an Open Graph object the link itself is the title
+    func configure(with message: NCChatMessage, link: String, openGraph: [String: Any]?) {
+        self.link = link
+        self.detailLabel.text = Self.detailText(for: message, includingActor: true)
+
+        let name = openGraph?["name"] as? String ?? ""
+
+        if name.isEmpty {
+            self.titleLabel.text = link
+            self.titleLabel.lineBreakMode = .byTruncatingMiddle
+            self.linkLabel.isHidden = true
+        } else {
+            self.titleLabel.text = name
+            self.titleLabel.lineBreakMode = .byTruncatingTail
+            self.linkLabel.text = link
+            self.linkLabel.isHidden = false
+        }
+
+        guard let thumb = openGraph?["thumb"] as? String, let thumbUrl = URL(string: thumb) else { return }
+
+        self.thumbnailView.sd_setImage(with: thumbUrl, placeholderImage: nil, options: [.retryFailed]) { [weak self] image, error, _, _ in
+            guard let self, self.link == link, error == nil, image != nil else { return }
+
+            self.linkIconView.isHidden = true
+        }
+    }
+}

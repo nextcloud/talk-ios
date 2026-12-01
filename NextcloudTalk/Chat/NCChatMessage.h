@@ -21,6 +21,7 @@ extern NSString * const kMessageTypeVoiceMessage;
 extern NSString * const kSharedItemTypeAudio;
 extern NSString * const kSharedItemTypeDeckcard;
 extern NSString * const kSharedItemTypeFile;
+extern NSString * const kSharedItemTypeLink;
 extern NSString * const kSharedItemTypeLocation;
 extern NSString * const kSharedItemTypeMedia;
 extern NSString * const kSharedItemTypeOther;

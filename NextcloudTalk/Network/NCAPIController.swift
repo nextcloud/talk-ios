@@ -2415,6 +2415,24 @@ class NCAPIController: NSObject, NKCommonDelegate {
         }
     }
 
+    public func resolveReferences(forUrlStrings referenceUrls: [String], forAccount account: TalkAccount, completionBlock: @escaping (_ references: [String: [String: Any]]?, _ error: OcsError?) -> Void) {
+        guard let apiSessionManager = self.getAPISessionManager(forAccountId: account.accountId)
+        else { return }
+
+        let urlString = "\(account.server)/ocs/v2.php/references/resolve"
+        let parameters: [String: Any] = ["references": referenceUrls, "limit": referenceUrls.count]
+
+        apiSessionManager.postOcs(urlString, account: account, parameters: parameters) { ocsResponse, ocsError in
+            if let ocsResponse {
+                // Links that can't be resolved come back as null
+                let references = (ocsResponse.dataDict?["references"] as? [String: Any])?.compactMapValues { $0 as? [String: Any] }
+                completionBlock(references ?? [:], nil)
+            } else {
+                completionBlock(nil, ocsError)
+            }
+        }
+    }
+
     // MARK: - Recording
 
     public func startRecording(inRoom token: String, forAccount account: TalkAccount, completionBlock: @escaping (_ error: Error?) -> Void) {
