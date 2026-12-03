@@ -32,10 +32,16 @@ struct AvatarImageViewWrapper: UIViewRepresentable {
     private var currentRequest: SDWebImageCombinedOperation?
 
     public func prepareForReuse() {
-        self.currentRequest?.cancel()
+        self.cancelPendingRequests()
 
         self.image = nil
         self.layer.mask = nil
+    }
+
+    private func cancelPendingRequests() {
+        self.currentRequest?.cancel()
+        // Thumbnails set via sd_setImage are not tracked by currentRequest
+        self.sd_cancelCurrentImageLoad()
     }
 
     // MARK: - Init
@@ -57,7 +63,7 @@ struct AvatarImageViewWrapper: UIViewRepresentable {
     // MARK: - Conversation avatars
 
     public func setAvatar(for room: NCRoom) {
-        self.currentRequest?.cancel()
+        self.cancelPendingRequests()
 
         self.currentRequest = AvatarManager.shared.getAvatar(for: room, with: self.traitCollection.userInterfaceStyle) { image in
             guard let image = image else {
@@ -71,18 +77,24 @@ struct AvatarImageViewWrapper: UIViewRepresentable {
     }
 
     public func setGroupAvatar() {
+        self.cancelPendingRequests()
+
         if let image = AvatarManager.shared.getGroupAvatar(with: self.traitCollection.userInterfaceStyle) {
             self.image = image
         }
     }
 
     public func setMailAvatar() {
+        self.cancelPendingRequests()
+
         if let image = AvatarManager.shared.getMailAvatar(with: self.traitCollection.userInterfaceStyle) {
             self.image = image
         }
     }
 
     public func setThreadAvatar(forThread thread: NCThread) {
+        self.cancelPendingRequests()
+
         if let image = AvatarManager.shared.getThreadAvatar(for: thread, with: self.traitCollection.userInterfaceStyle) {
             self.image = image
         }
@@ -95,7 +107,7 @@ struct AvatarImageViewWrapper: UIViewRepresentable {
     }
 
     public func setActorAvatar(forId actorId: String?, withType actorType: String?, withDisplayName actorDisplayName: String?, withRoomToken roomToken: String?, using account: TalkAccount) {
-        self.currentRequest?.cancel()
+        self.cancelPendingRequests()
 
         self.currentRequest = AvatarManager.shared.getActorAvatar(forId: actorId, withType: actorType, withDisplayName: actorDisplayName, withRoomToken: roomToken, usingAccount: account, traitCollection: self.traitCollection) { image in
             guard let image = image else {
