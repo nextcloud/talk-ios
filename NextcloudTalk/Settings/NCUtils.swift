@@ -168,6 +168,36 @@ import AVFoundation
         return link.lowercased().contains(roomPrefix1) || link.lowercased().contains(roomPrefix2)
     }
 
+    // Same as getMessageLinks in spreed (src/utils/message.ts), so the links match what the server indexed
+    private static let markdownCodeRegex = try? NSRegularExpression(pattern: "^```.*?^```|^~~~.*?^~~~|`[^`\\n]*`",
+                                                                     options: [.anchorsMatchLines, .dotMatchesLineSeparators])
+    private static let linkRegex = try? NSRegularExpression(pattern: #"(?:(?:\s|^)(https?://[-A-Z0-9+_.]+(?::[0-9]+)?(?:/[-A-Z0-9+&@#%?=~_|!:,.;()]*)*)(?=\s|$))|(?:\[[^\]\n]*\]\((https?://[-A-Z0-9+_.]+(?::[0-9]+)?(?:/[-A-Z0-9+&@#%?=~_|!:,.;()]*)*)\))"#,
+                                                            options: [.caseInsensitive, .anchorsMatchLines])
+
+    /// The unique plain and markdown links of a message, outside of code
+    public static func links(in text: String) -> [String] {
+        guard let markdownCodeRegex, let linkRegex else { return [] }
+
+        // Replace code with a non-whitespace character, so it does not create new link boundaries
+        let textWithoutCode = markdownCodeRegex.stringByReplacingMatches(in: text, range: NSRange(text.startIndex..., in: text), withTemplate: "`")
+
+        var links: [String] = []
+
+        for match in linkRegex.matches(in: textWithoutCode, range: NSRange(textWithoutCode.startIndex..., in: textWithoutCode)) {
+            let linkRange = match.range(at: 1).location != NSNotFound ? match.range(at: 1) : match.range(at: 2)
+
+            if let range = Range(linkRange, in: textWithoutCode) {
+                let link = String(textWithoutCode[range])
+
+                if !links.contains(link) {
+                    links.append(link)
+                }
+            }
+        }
+
+        return links
+    }
+
     public static func instanceFileId(fromLink link: String) -> String? {
         let activeAccount = NCDatabaseManager.sharedInstance().activeAccount()
 
