@@ -58,6 +58,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, PKPushRegistryDelegate {
                 NCLog.removeOldLogfiles()
                 SDImageCache.shared.diskCache.removeExpiredData()
                 NCAPIController.giphyImageCache.diskCache.removeExpiredData()
+                NCAPIController.avatarImageCache.diskCache.removeExpiredData()
                 NCSettingsController.sharedInstance().createAccountsFile()
 
                 for account in NCDatabaseManager.sharedInstance().allAccounts() {

@@ -72,6 +72,7 @@ class NotificationService: UNNotificationServiceExtension {
 
         // We don't want to use a memory cache in NSE, because we only have a total of 24MB before we get killed by the OS
         SDImageCache.shared.config.shouldCacheImagesInMemory = false
+        NCAPIController.avatarImageCache.config.shouldCacheImagesInMemory = false
 
         let message = self.bestAttemptContent?.userInfo["subject"] as? String
         let signature = self.bestAttemptContent?.userInfo["signature"] as? String
