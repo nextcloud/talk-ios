@@ -544,6 +544,21 @@ public enum NCExternalSignalingSendMessageStatus {
         self.send(message: messageDict, withCompletionBlock: nil)
     }
 
+    func sendControlMessage(_ data: [AnyHashable: Any], toSessionId sessionId: String) {
+        let messageDict: [AnyHashable: Any] = [
+            "type": "control",
+            "control": [
+                "recipient": [
+                    "type": "session",
+                    "sessionid": sessionId
+                ],
+                "data": data
+            ]
+        ]
+
+        self.send(message: messageDict, withCompletionBlock: nil)
+    }
+
     func sendSendOfferMessage(withSessionId sessionId: String, andRoomType roomType: String) {
         let messageDict: [AnyHashable: Any] = [
             "type": "message",
@@ -785,9 +800,10 @@ public enum NCExternalSignalingSendMessageStatus {
     }
 
     func messageReceived(messageDict: [AnyHashable: Any]) {
-        guard let dataDict = messageDict["data"] as? [AnyHashable: Any],
-              let messageType = dataDict["type"] as? String
-        else { return }
+        guard let dataDict = messageDict["data"] as? [AnyHashable: Any] else { return }
+
+        // Control messages (e.g. forceMute) have no type
+        let messageType = dataDict["type"] as? String
 
         if messageType == "message",
            let payload = dataDict["payload"] as? [String: Any],
