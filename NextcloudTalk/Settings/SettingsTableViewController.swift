@@ -547,12 +547,15 @@ class SettingsTableViewController: UITableViewController, UITextFieldDelegate, U
             URLCache.shared.removeAllCachedResponses()
             SDImageCache.shared.clearMemory()
             NCAPIController.giphyImageCache.clearMemory()
+            NCAPIController.avatarImageCache.clearMemory()
 
-            // The displayed size covers both caches, so it is only updated once both are cleared
+            // The displayed size covers all caches, so it is only updated once all are cleared
             SDImageCache.shared.clearDisk {
                 NCAPIController.giphyImageCache.clearDisk {
-                    self.updateTotalImageCacheSize()
-                    self.tableView.reloadData()
+                    NCAPIController.avatarImageCache.clearDisk {
+                        self.updateTotalImageCacheSize()
+                        self.tableView.reloadData()
+                    }
                 }
             }
         }
@@ -1057,7 +1060,8 @@ extension SettingsTableViewController {
         let sharedUrlCache = URLCache.shared.currentDiskUsage
         let sdImageCacheSize = SDImageCache.shared.totalDiskSize()
         let giphyImageCacheSize = NCAPIController.giphyImageCache.totalDiskSize()
-        self.totalImageCacheSize = sharedUrlCache + Int(sdImageCacheSize) + Int(giphyImageCacheSize)
+        let avatarImageCacheSize = NCAPIController.avatarImageCache.totalDiskSize()
+        self.totalImageCacheSize = sharedUrlCache + Int(sdImageCacheSize) + Int(giphyImageCacheSize) + Int(avatarImageCacheSize)
     }
 
     func updateTotalFileCacheSize() {
