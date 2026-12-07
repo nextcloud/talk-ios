@@ -1674,6 +1674,9 @@
 "Mute others" = "Mute others";
 
 /* No comment provided by engineer. */
+"Muted" = "Muted";
+
+/* No comment provided by engineer. */
 "Muted by a moderator" = "Muted by a moderator";
 
 /* Muted until 15:30 */
