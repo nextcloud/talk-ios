@@ -7,7 +7,7 @@ import Foundation
 
 public let kTalkDatabaseFolder = "Library/Application Support/Talk"
 public let kTalkDatabaseFileName = "talk.realm"
-public let kTalkDatabaseSchemaVersion: UInt64 = 95
+public let kTalkDatabaseSchemaVersion: UInt64 = 96
 
 // Objective-C bridge for the Talk database constants that are still referenced from Objective-C code.
 // These reference the Swift values and can be removed once those call sites are migrated to Swift.
@@ -95,6 +95,7 @@ public enum TalkCapability: String {
     case announcementPreset = "announcement-preset"
     case privateReply = "private-reply"
     case classifiedConversations = "classified-conversations"
+    case muteConversations = "mute-conversations"
 
     // Talk 12.0 is the minimum required version
     public static let minimumRequired = TalkCapability.conversationV4

@@ -100,10 +100,10 @@
 /* No comment provided by engineer. */
 "'Do not disturb' user status is ignored for important conversations" = "'Do not disturb' user status is ignored for important conversations";
 
-/* No comment provided by engineer. */
+/* Mute for 1 day */
 "1 day" = "1 day";
 
-/* No comment provided by engineer. */
+/* Mute for 1 hour */
 "1 hour" = "1 hour";
 
 /* No comment provided by engineer. */
@@ -1675,6 +1675,9 @@
 
 /* No comment provided by engineer. */
 "Muted by a moderator" = "Muted by a moderator";
+
+/* Muted until 15:30 */
+"Muted until %@" = "Muted until %@";
 
 /* No comment provided by engineer. */
 "My location" = "My location";
