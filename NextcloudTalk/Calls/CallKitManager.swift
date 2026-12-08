@@ -42,7 +42,7 @@ public class CallKitManager: NSObject, CXProviderDelegate {
     }
 
     private static let maxRingingTimeSeconds: TimeInterval = 45.0
-    private static let checkCallStateEverySeconds: TimeInterval = 5.0
+    private static let checkCallStateEverySeconds: TimeInterval = 2.0
 
     public var calls: [UUID: CallKitCall] = [:] // uuid -> callKitCall
     private var hangUpTimers: [UUID: Timer] = [:] // uuid -> hangUpTimer
