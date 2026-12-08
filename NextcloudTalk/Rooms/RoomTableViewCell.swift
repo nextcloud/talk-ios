@@ -27,7 +27,7 @@ import Foundation
         imageView.setContentCompressionResistancePriority(.required, for: .horizontal)
         imageView.isHidden = true
         imageView.isAccessibilityElement = true
-        imageView.accessibilityLabel = NSLocalizedString("Muted", comment: "")
+        imageView.accessibilityLabel = NSLocalizedString("Muted", comment: "Accessibility label for the icon of a muted conversation")
         return imageView
     }()
 
