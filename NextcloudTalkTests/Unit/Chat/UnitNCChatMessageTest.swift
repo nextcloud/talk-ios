@@ -140,6 +140,36 @@ final class UnitNCChatMessageTest: TestBaseRealm {
         XCTAssertEqual(message.reactionsArray().map { $0.count }, [3, 1])
     }
 
+    // The chat view sets the preview size on copies taken when the messages were loaded
+    func testPreviewSizeFromOutdatedCopyKeepsStoredReactions() throws {
+        let fileParameters: [String: Any] = ["type": "file", "id": "9", "name": "photo.jpeg", "mimetype": "image/jpeg"]
+        let messageDict: [String: Any] = ["id": 1, "token": "previewToken", "message": "{file}", "messageParameters": ["file": fileParameters]]
+        let message = try XCTUnwrap(NCChatMessage(dictionary: messageDict, andAccountId: TestBaseRealm.fakeAccountId))
+
+        try realm.transaction {
+            realm.add(message)
+        }
+
+        // Loaded by the chat view before the reaction arrives
+        let shownMessage = NCChatMessage(value: message)
+
+        var reactedDict = messageDict
+        reactedDict["reactions"] = ["😅": 1]
+        let reactedMessage = try XCTUnwrap(NCChatMessage(dictionary: reactedDict, andAccountId: TestBaseRealm.fakeAccountId))
+
+        try realm.transaction {
+            NCChatMessage.update(message, with: reactedMessage, isRoomLastMessage: false)
+        }
+
+        shownMessage.setPreviewImageSize(CGSize(width: 120, height: 84))
+
+        // Fetched again, file() is cached per object
+        let storedMessage = try XCTUnwrap(NCChatMessage.objects(where: "internalId = %@", message.internalId!).firstObject() as? NCChatMessage)
+        XCTAssertEqual(storedMessage.reactionsArray().map { $0.reaction }, ["😅"], "The reaction must survive the preview size update")
+        XCTAssertEqual(storedMessage.file().previewImageHeight, 84)
+        XCTAssertEqual(storedMessage.file().previewImageWidth, 120)
+    }
+
     func testUnreadMessageSeparatorUrlCheck() throws {
         let message = NCChatMessage()
         message.messageId = MessageSeparatorTableViewCell.unreadMessagesSeparatorId
