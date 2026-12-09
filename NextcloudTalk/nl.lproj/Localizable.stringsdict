@@ -111,7 +111,7 @@
 			<key>one</key>
 			<string>%d uur geleden</string>
 			<key>other</key>
-			<string>%d uren geleden</string>
+			<string>%d uur geleden</string>
 		</dict>
 	</dict>
 	<key>%d days ago</key>
@@ -157,9 +157,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>U heeft %ld uitstaande uitnodiging</string>
+			<string>Je hebt %ld openstaande uitnodiging</string>
 			<key>other</key>
-			<string>U heeft %ld uitstaande uitnodigingen</string>
+			<string>Je hebt %ld openstaande uitnodigingen</string>
 		</dict>
 	</dict>
 	<key>%d options</key>
@@ -589,9 +589,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>Je hebt {user0} en nog %ld deelnemer gedegradeerd als moderator</string>
+			<string>Je hebt {user0} en nog %ld deelnemer de moderatorrol afgenomen</string>
 			<key>other</key>
-			<string>Je hebt {user0} en nog %ld deelnemers gedegradeerd als moderator</string>
+			<string>Je hebt {user0} en nog %ld deelnemers de moderatorrol afgenomen</string>
 		</dict>
 	</dict>
 	<key>An administrator demoted you and %ld more participants from moderators</key>
@@ -605,9 +605,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>Een beheerder heeft jou en nog %ld deelnemer gedegradeerd als moderator</string>
+			<string>Een beheerder heeft jou en nog %ld deelnemer de moderatorrol afgenomen</string>
 			<key>other</key>
-			<string>Een beheerder heeft jou en nog %ld deelnemers gedegradeerd als moderator</string>
+			<string>Een beheerder heeft jou en nog %ld deelnemers de moderatorrol afgenomen</string>
 		</dict>
 	</dict>
 	<key>An administrator demoted {user0} and %ld more participants from moderators</key>
@@ -621,9 +621,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>Een beheerder heeft {user0} en nog %ld deelnemer gedegradeerd als moderator</string>
+			<string>Een beheerder heeft {user0} en nog %ld deelnemer de moderatorrol afgenomen</string>
 			<key>other</key>
-			<string>Een beheerder heeft {user0} en nog %ld deelnemers gedegradeerd als moderator</string>
+			<string>Een beheerder heeft {user0} en nog %ld deelnemers de moderatorrol afgenomen</string>
 		</dict>
 	</dict>
 	<key>{actor0} demoted you and %ld more participants from moderators</key>
@@ -637,9 +637,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>{actor0} heeft jou en nog %ld deelnemer gedegradeerd als moderator</string>
+			<string>{actor0} heeft jou en nog %ld deelnemer de moderatorrol afgenomen</string>
 			<key>other</key>
-			<string>{actor0} heeft jou en nog %ld deelnemers gedegradeerd als moderator</string>
+			<string>{actor0} heeft jou en nog %ld deelnemers de moderatorrol afgenomen</string>
 		</dict>
 	</dict>
 	<key>{actor0} demoted {user0} and %ld more participants from moderators</key>
@@ -653,9 +653,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>{actor0} heeft {user0} en nog %ld deelnemer gedegradeerd als moderator</string>
+			<string>{actor0} heeft {user0} en nog %ld deelnemer de moderatorrol afgenomen</string>
 			<key>other</key>
-			<string>{actor0} heeft {user0} en nog %ld deelnemers gedegradeerd als moderator</string>
+			<string>{actor0} heeft {user0} en nog %ld deelnemers de moderatorrol afgenomen</string>
 		</dict>
 	</dict>
 	<key>You and %ld more participants joined the call</key>
