@@ -330,8 +330,8 @@ extension NCRoom {
     }
 
     @nonobjc public static let muteDurations: [(title: String, seconds: Int)] = [
-        (NSLocalizedString("1 hour", comment: "Mute for 1 hour"), 3600),
-        (NSLocalizedString("1 day", comment: "Mute for 1 day"), 86400)
+        (NSLocalizedString("1 hour", comment: ""), 3600),
+        (NSLocalizedString("1 day", comment: ""), 86400)
     ]
 
     public var isTemporarilyMuted: Bool {
