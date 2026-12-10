@@ -42,6 +42,7 @@ class NCRoomsManager: NSObject, CallViewControllerDelegate {
     internal var activeRooms = [RoomToken: NCRoomController]()
     internal var joiningAttempts: Int = 0
 
+    private var joinOperationID: UUID?
     private var joiningRoomToken: String?
     private var leavingRoomToken: String?
     private var joiningSessionId: String?
@@ -955,6 +956,9 @@ class NCRoomsManager: NSObject, CallViewControllerDelegate {
     public func joinRoom(_ token: String, forAccountId accountId: String, forCall call: Bool) {
         NCLog.log("Joining room \(token) for call \(call)")
 
+        let operationID = UUID()
+        self.joinOperationID = operationID
+
         // Clean up joining room flag and attempts
         self.joiningRoomToken = nil
         self.joiningSessionId = nil
@@ -969,10 +973,10 @@ class NCRoomsManager: NSObject, CallViewControllerDelegate {
             self.leavingRoomToken = nil
         }
 
-        self.joinRoomHelper(token, forAccountId: accountId, forCall: call)
+        self.joinRoomHelper(token, forAccountId: accountId, forCall: call, operationID: operationID)
     }
 
-    private func joinRoomHelper(_ token: String, forAccountId accountId: String, forCall call: Bool) {
+    private func joinRoomHelper(_ token: String, forAccountId accountId: String, forCall call: Bool, operationID: UUID) {
         var userInfo: [AnyHashable: Any] = [:]
         userInfo["token"] = token
         userInfo["accountId"] = accountId
@@ -1020,6 +1024,8 @@ class NCRoomsManager: NSObject, CallViewControllerDelegate {
                 return
             }
 
+            guard self.joinOperationID == operationID, self.isJoiningRoom(withToken: token) else { return }
+
             if error == nil, let sessionId {
                 let controller = NCRoomController(userSessionId: sessionId, inCall: call, inChat: !call)
                 userInfo["roomController"] = controller
@@ -1036,7 +1042,10 @@ class NCRoomsManager: NSObject, CallViewControllerDelegate {
                 if self.joiningAttempts < 3 && !nonRecoverableErrorCodes.contains(statusCode) {
                     NCLog.log("Error joining room, retrying. \(self.joiningAttempts)")
                     self.joiningAttempts += 1
-                    self.joinRoomHelper(token, forAccountId: accountId, forCall: call)
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                        guard self.joinOperationID == operationID, self.isJoiningRoom(withToken: token) else { return }
+                        self.joinRoomHelper(token, forAccountId: accountId, forCall: call, operationID: operationID)
+                    }
                     return
                 }
 
@@ -1052,6 +1061,7 @@ class NCRoomsManager: NSObject, CallViewControllerDelegate {
                 NCLog.log("Could not join room. Status code: \(statusCode). Error: \(error?.localizedDescription ?? "")")
             }
 
+            self.joinOperationID = nil
             self.joiningRoomToken = nil
             self.joiningSessionId = nil
             NotificationCenter.default.post(name: .NCRoomsManagerDidJoinRoom, object: self, userInfo: userInfo)
@@ -1076,7 +1086,7 @@ class NCRoomsManager: NSObject, CallViewControllerDelegate {
         return joiningSessionId == sessionId
     }
 
-    private func joinRoomHelper(_ token: String, withAccount account: TalkAccount, forCall call: Bool, completionBlock: @escaping (_ sessionId: String?, _ room: NCRoom?, _ error: Error?, _ statusCode: Int, _ statusReason: String?) -> Void) {
+    func joinRoomHelper(_ token: String, withAccount account: TalkAccount, forCall call: Bool, completionBlock: @escaping (_ sessionId: String?, _ room: NCRoom?, _ error: Error?, _ statusCode: Int, _ statusReason: String?) -> Void) {
         self.joinRoomTask = NCAPIController.sharedInstance().joinRoom(token, forAccount: account, completionBlock: { sessionId, room, error, statusCode, statusReason in
             if !self.isJoiningRoom(withToken: token) {
                 // Treat a cancelled request as success, as we can't determine if the request was processed on the server or not
@@ -1185,6 +1195,7 @@ class NCRoomsManager: NSObject, CallViewControllerDelegate {
 
         guard let roomController = self.activeRooms[token] else { return }
 
+        self.joinOperationID = UUID()
         self.joiningRoomToken = token
         self.joinRoomTask = NCAPIController.sharedInstance().joinRoom(token, forAccount: account, completionBlock: { sessionId, room, error, statusCode, statusReason in
             if error == nil, let sessionId {
@@ -1221,6 +1232,7 @@ class NCRoomsManager: NSObject, CallViewControllerDelegate {
                 completionBlock(nil, nil, error, statusCode, statusReason)
             }
 
+            self.joinOperationID = nil
             self.joiningRoomToken = nil
             self.joiningSessionId = nil
         })
@@ -1231,6 +1243,7 @@ class NCRoomsManager: NSObject, CallViewControllerDelegate {
         if self.isJoiningRoom(withToken: token) {
             NCLog.log("Leaving room \(token), but still joining -> cancel")
 
+            self.joinOperationID = nil
             self.joiningRoomToken = nil
             self.joiningSessionId = nil
             self.joinRoomTask?.cancel()
