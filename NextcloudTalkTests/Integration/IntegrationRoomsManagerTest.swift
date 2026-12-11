@@ -9,6 +9,86 @@ import Foundation
 
 final class IntegrationRoomsManagerTest: TestBase {
 
+    private final class StubRoomsManager: NCRoomsManager {
+        var statuses = [Int]()
+        var requests = [TimeInterval]()
+
+        override func joinRoomHelper(_ token: String, withAccount account: TalkAccount, forCall call: Bool,
+                                     completionBlock: @escaping (String?, NCRoom?, Error?, Int, String?) -> Void) {
+            requests.append(ProcessInfo.processInfo.systemUptime)
+            guard !statuses.isEmpty else {
+                XCTFail("Unexpected join request")
+                return
+            }
+            let status = statuses.removeFirst()
+            if status == 200 {
+                completionBlock("session", nil, nil, status, nil)
+            } else {
+                completionBlock(nil, nil, NSError(domain: NSURLErrorDomain, code: status), status, nil)
+            }
+        }
+    }
+
+    private func checkJoin(_ statuses: [Int], reopen: Bool = false) {
+        let manager = StubRoomsManager()
+        manager.statuses = statuses
+        let account = NCDatabaseManager.sharedInstance().activeAccount()
+        let token = "retry-test"
+        let joined = expectation(description: "Terminal join notification")
+        var notifications = 0
+        let observer = NotificationCenter.default.addObserver(forName: .NCRoomsManagerDidJoinRoom, object: manager, queue: nil) { note in
+            notifications += 1
+            if statuses.last == 200 {
+                XCTAssertNotNil(note.userInfo?["roomController"])
+                XCTAssertNil(note.userInfo?["error"])
+            } else {
+                XCTAssertNotNil(note.userInfo?["error"])
+                XCTAssertEqual(note.userInfo?["statusCode"] as? Int, statuses.last)
+            }
+            joined.fulfill()
+        }
+        defer { NotificationCenter.default.removeObserver(observer) }
+
+        manager.joinRoom(token, forAccountId: account.accountId, forCall: false)
+        XCTAssertEqual(manager.requests.count, 1)
+        if reopen {
+            manager.leaveRoom(token, forAccount: account)
+            manager.joinRoom(token, forAccountId: account.accountId, forCall: false)
+            XCTAssertEqual(manager.requests.count, 2)
+        }
+        if reopen || statuses == [503] {
+            XCTAssertEqual(notifications, 1)
+        }
+        wait(for: [joined], timeout: TestConstants.timeoutShort)
+        if reopen {
+            let deadline = expectation(description: "Abandoned retry deadline passed")
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { deadline.fulfill() }
+            wait(for: [deadline], timeout: TestConstants.timeoutShort)
+        } else {
+            for (previous, next) in zip(manager.requests, manager.requests.dropFirst()) {
+                XCTAssertGreaterThanOrEqual(next - previous, 1)
+            }
+        }
+        XCTAssertEqual(manager.requests.count, statuses.count)
+        XCTAssertEqual(notifications, 1)
+    }
+
+    func testJoinSucceedsAfterTwoFailures() {
+        checkJoin([500, 500, 200])
+    }
+
+    func testJoinExhaustsRetries() {
+        checkJoin([500, 500, 500, 500])
+    }
+
+    func testMaintenanceSkipsRetries() {
+        checkJoin([503])
+    }
+
+    func testReopeningRoomAbandonsPendingRetry() {
+        checkJoin([500, 200], reopen: true)
+    }
+
     func testJoinNonExistantRoom() throws {
         let roomToken = "nonexistantToken"
 
