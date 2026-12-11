@@ -56,6 +56,7 @@
 		1F77A6002AB9A50D007B6037 /* NextcloudKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1F77A5FF2AB9A50D007B6037 /* NextcloudKit */; };
 		1F77A60C2AB9A5BE007B6037 /* CDMarkdownKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1F77A60B2AB9A5BE007B6037 /* CDMarkdownKit */; };
 		1F7AE07829142CA1009F72AD /* NextcloudKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1F7AE07729142CA1009F72AD /* NextcloudKit */; };
+		1FD1A0012F90A00100C0FFEE /* NextcloudKitUI in Frameworks */ = {isa = PBXBuildFile; productRef = 1FD1A0022F90A00100C0FFEE /* NextcloudKitUI */; };
 		1F7AE07A29142E62009F72AD /* NextcloudKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1F7AE07929142E62009F72AD /* NextcloudKit */; };
 		1F7AE07C29142E6A009F72AD /* NextcloudKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1F7AE07B29142E6A009F72AD /* NextcloudKit */; };
 		1F7AE07D29158878009F72AD /* IntentsUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1F90EFC225FE489B00F3FA55 /* IntentsUI.framework */; };
@@ -1274,6 +1275,7 @@
 				1F0ECBF52A68274400921E90 /* CDMarkdownKit in Frameworks */,
 				1F66B72F29FABD01003FB168 /* SwiftyAttributes in Frameworks */,
 				1F7AE07829142CA1009F72AD /* NextcloudKit in Frameworks */,
+				1FD1A0012F90A00100C0FFEE /* NextcloudKitUI in Frameworks */,
 				2C349B842D71A058004EC882 /* SwiftyXMLParser in Frameworks */,
 				9993261EDAC77481FF4EF58A /* libPods-NextcloudTalk.a in Frameworks */,
 			);
@@ -1700,6 +1702,7 @@
 			packageProductDependencies = (
 				1F468E7528DCC6C60099597B /* Dynamic */,
 				1F7AE07729142CA1009F72AD /* NextcloudKit */,
+				1FD1A0022F90A00100C0FFEE /* NextcloudKitUI */,
 				1F66B72E29FABD01003FB168 /* SwiftyAttributes */,
 				1F45A1152A01D6EC005FE87D /* SDWebImage */,
 				1F45A1202A01D8BA005FE87D /* SDWebImageSVGKitPlugin */,
@@ -3587,6 +3590,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 1F7AE07629142CA1009F72AD /* XCRemoteSwiftPackageReference "NextcloudKit" */;
 			productName = NextcloudKit;
+		};
+		1FD1A0022F90A00100C0FFEE /* NextcloudKitUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1F7AE07629142CA1009F72AD /* XCRemoteSwiftPackageReference "NextcloudKit" */;
+			productName = NextcloudKitUI;
 		};
 		1F7AE07929142E62009F72AD /* NextcloudKit */ = {
 			isa = XCSwiftPackageProductDependency;

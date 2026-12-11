@@ -11,11 +11,11 @@ final class UILoginTest: UITestCase {
     func testLogin() {
         let app = launchApp(with: ["-TestResetAccounts"])
 
-        let serverAddressHttpsTextField = app.textFields["Server address https://…"]
+        let serverAddressHttpsTextField = app.textFields["serverAddress"]
         waitForReady(object: serverAddressHttpsTextField, timeout: TestConstants.timeoutLong).tap()
         serverAddressHttpsTextField.typeText(TestConstants.server)
 
-        let loginButton = app.buttons["Log in"]
+        let loginButton = app.buttons["submitServerAddress"]
         XCTAssert(loginButton.waitForExistence(timeout: TestConstants.timeoutLong))
         loginButton.tap()
 

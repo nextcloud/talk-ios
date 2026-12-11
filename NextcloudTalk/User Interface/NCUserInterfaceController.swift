@@ -67,16 +67,14 @@ public typealias PresentCallControllerCompletionBlock = () -> Void
 
     private func presentLoginModally(forServerURL serverURL: String?, withUser user: String?) {
         if loginViewController == nil || mainViewController.presentedViewController != loginViewController {
-            let loginViewController = LoginViewController()
+            let loginViewController = LoginViewController(serverURL: serverURL)
             loginViewController.delegate = self
             loginViewController.modalPresentationStyle = NCDatabaseManager.sharedInstance().numberOfAccounts() == 0 ? .fullScreen : .automatic
             self.loginViewController = loginViewController
 
             mainViewController.present(loginViewController, animated: true)
-        }
-
-        if let serverURL {
-            loginViewController?.startLoginProcess(serverURL: serverURL, user: user)
+        } else if let serverURL {
+            loginViewController?.showLogin(serverURL: serverURL)
         }
     }
 
