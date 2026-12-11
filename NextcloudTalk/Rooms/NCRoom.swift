@@ -329,6 +329,28 @@ extension NCRoom {
         return NCRoom.stringFor(notificationLevel: self.notificationLevel)
     }
 
+    @nonobjc public static let muteDurations: [(title: String, seconds: Int)] = [
+        (NSLocalizedString("1 hour", comment: ""), 3600),
+        (NSLocalizedString("1 day", comment: ""), 86400)
+    ]
+
+    public var isTemporarilyMuted: Bool {
+        return self.muteUntil > Int(Date().timeIntervalSince1970)
+    }
+
+    public var isMuted: Bool {
+        return self.notificationLevel == .never || self.isTemporarilyMuted
+    }
+
+    private var muteEndTimeString: String {
+        let date = Date(timeIntervalSince1970: TimeInterval(self.muteUntil))
+        return Calendar.current.isDateInToday(date) ? date.formatted(date: .omitted, time: .shortened) : date.formatted(date: .abbreviated, time: .shortened)
+    }
+
+    public var mutedUntilString: String {
+        return String.localizedStringWithFormat(NSLocalizedString("Muted until %@", comment: "Muted until 15:30"), muteEndTimeString)
+    }
+
     public var messageExpirationString: String {
         // TODO: Check
         if let tempMessageExpiration = NCMessageExpiration(rawValue: self.messageExpiration.rawValue) {
@@ -589,6 +611,7 @@ extension NCRoom {
         managedRoom.hiddenPinnedId = room.hiddenPinnedId
         managedRoom.hasScheduledMessages = room.hasScheduledMessages
         managedRoom.attributes = room.attributes
+        managedRoom.muteUntil = room.muteUntil
 
         managedRoom.tagIds.removeAllObjects()
         managedRoom.tagIds.addObjects(room.tagIds)

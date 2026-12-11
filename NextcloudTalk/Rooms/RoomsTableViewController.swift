@@ -59,6 +59,12 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
 
     private var contextMenuActionBlock: (() -> Void)?
 
+    private lazy var datePickerTextField: DatePickerTextField = {
+        let datePicker = DatePickerTextField()
+        self.view.addSubview(datePicker)
+        return datePicker
+    }()
+
     /// A single context menu interaction, from the long press until the menu was dismissed or the press was cancelled
     private class ContextMenuInteraction {
         let configuration: UIContextMenuConfiguration
@@ -1525,6 +1531,65 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
         return notificationAction
     }
 
+    private func muteActions(forRoom room: NCRoom) -> [UIMenuElement] {
+        var muteActions: [UIMenuElement] = []
+
+        if room.isTemporarilyMuted {
+            let unmuteAction = UIAction(title: NSLocalizedString("Unmute", comment: "Unmute the notifications of a conversation"), image: UIImage(systemName: "bell")) { [weak self] _ in
+                self?.setMuteUntil(nil, forRoom: room)
+            }
+            unmuteAction.subtitle = room.mutedUntilString
+            muteActions.append(unmuteAction)
+        } else if room.notificationLevel != .never {
+            var durationActions = NCRoom.muteDurations.map { option in
+                UIAction(title: option.title) { [weak self] _ in
+                    self?.setMuteUntil(Int(Date().timeIntervalSince1970) + option.seconds, forRoom: room)
+                }
+            }
+
+            durationActions.append(UIAction(title: NSLocalizedString("Mute until…", comment: "Mute the notifications of a conversation until a picked date and time")) { [weak self] _ in
+                self?.contextMenuActionBlock = {
+                    self?.pickCustomMuteDate(forRoom: room)
+                }
+            })
+
+            muteActions.append(UIMenu(title: NSLocalizedString("Mute", comment: "Mute the notifications of a conversation"), image: UIImage(systemName: "bell.slash"), children: durationActions))
+        } else {
+            let levelActions = [actionForNotificationLevel(.always, forRoom: room), actionForNotificationLevel(.mention, forRoom: room), actionForNotificationLevel(.never, forRoom: room)]
+            let notificationMenu = UIMenu(title: NSLocalizedString("Notifications", comment: ""), image: UIImage(systemName: "bell.slash"), children: levelActions)
+            notificationMenu.subtitle = room.notificationLevelString
+            muteActions.append(notificationMenu)
+        }
+
+        return muteActions
+    }
+
+    private func pickCustomMuteDate(forRoom room: NCRoom) {
+        let startingDate = Calendar.current.date(byAdding: .hour, value: 1, to: Date())
+        let minimumDate = Calendar.current.date(byAdding: .minute, value: 15, to: Date())
+
+        self.datePickerTextField.setupDatePicker(startingDate: startingDate, minimumDate: minimumDate)
+        self.datePickerTextField.getDate { [weak self] buttonTapped, selectedDate in
+            guard buttonTapped == .done, let selectedDate else { return }
+            self?.setMuteUntil(Int(selectedDate.timeIntervalSince1970), forRoom: room)
+        }
+    }
+
+    private func setMuteUntil(_ muteUntil: Int?, forRoom room: NCRoom) {
+        Task { @MainActor in
+            guard let account = room.account else { return }
+
+            do {
+                _ = try await NCAPIController.sharedInstance().setMuteUntil(muteUntil, forRoom: room.token, forAccount: account)
+                NotificationPresenter.shared().present(text: NSLocalizedString("Updated notification settings", comment: ""), dismissAfterDelay: 5.0, includedStyle: .success)
+            } catch {
+                NSLog("Error setting mute: %@", error.localizedDescription)
+            }
+
+            NCRoomsManager.shared.updateRooms(updatingUserStatus: true, onlyLastModified: false)
+        }
+    }
+
     private func shareLink(fromRoom room: NCRoom) {
         if let indexPath = indexPath(for: room) {
             NCUserInterfaceController.sharedInstance().presentShareLinkDialog(for: room, inViewContoller: self, for: indexPath)
@@ -1933,6 +1998,7 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
 
         // Set unread messages
         cell.setUnread(messages: room.unreadMessages, mentioned: room.shouldBeHighlightedAsDirectMention, groupMentioned: room.shouldBeHighlightedAsGroupMention)
+        cell.setMuted(room.isMuted)
 
         if room.unreadMessages > 0 {
             // When there are unread messages, we need to show the subtitle at the moment
@@ -2148,8 +2214,12 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
             }
         }
 
-        // Notification levels
-        if NCDatabaseManager.sharedInstance().serverHasTalkCapability(.notificationLevels, forAccountId: room.accountId) &&
+        // With mute support only the mute options are shown, notification settings are in the conversation settings
+        if NCDatabaseManager.sharedInstance().serverHasTalkCapability(.muteConversations, forAccountId: room.accountId) &&
+            room.type != .changelog && room.type != .noteToSelf {
+
+            actions.append(contentsOf: muteActions(forRoom: room))
+        } else if NCDatabaseManager.sharedInstance().serverHasTalkCapability(.notificationLevels, forAccountId: room.accountId) &&
             room.type != .changelog && room.type != .noteToSelf {
 
             var notificationActions: [UIMenuElement] = []

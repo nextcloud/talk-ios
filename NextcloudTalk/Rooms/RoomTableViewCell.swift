@@ -18,6 +18,19 @@ import Foundation
     public static var nibName = "RoomTableViewCell"
 
     public var roomToken: String?
+
+    private let mutedImageView: UIImageView = {
+        let imageView = UIImageView(image: UIImage(systemName: "bell.slash"))
+        imageView.tintColor = .secondaryLabel
+        imageView.preferredSymbolConfiguration = UIImage.SymbolConfiguration(textStyle: .footnote)
+        imageView.setContentHuggingPriority(.required, for: .horizontal)
+        imageView.setContentCompressionResistancePriority(.required, for: .horizontal)
+        imageView.isHidden = true
+        imageView.isAccessibilityElement = true
+        imageView.accessibilityLabel = NSLocalizedString("Muted", comment: "Accessibility label for the icon of a muted conversation")
+        return imageView
+    }()
+
     public var titleOnly = false {
         didSet {
             self.subtitleLabel.isHidden = self.titleOnly
@@ -31,6 +44,10 @@ import Foundation
             self.dateLabel.textAlignment = .left
         } else {
             self.dateLabel.textAlignment = .right
+        }
+
+        if let titleStackView = self.titleLabel.superview as? UIStackView {
+            titleStackView.insertArrangedSubview(self.mutedImageView, at: 1)
         }
 
         self.containerView.layer.cornerRadius = 8
@@ -53,6 +70,7 @@ import Foundation
         self.accessibilityIdentifier = nil
 
         self.unreadMessagesView.setBadgeNumber(0)
+        self.mutedImageView.isHidden = true
         self.containerView.backgroundColor = .clear
     }
 
@@ -71,6 +89,10 @@ import Foundation
         } else {
             self.containerView.backgroundColor = .clear
         }
+    }
+
+    public func setMuted(_ muted: Bool) {
+        self.mutedImageView.isHidden = !muted
     }
 
     public func setUnread(messages number: Int, mentioned: Bool, groupMentioned: Bool) {

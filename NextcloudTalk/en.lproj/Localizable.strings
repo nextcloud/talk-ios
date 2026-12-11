@@ -1667,14 +1667,26 @@
 /* No comment provided by engineer. */
 "Multiple answers" = "Multiple answers";
 
+/* Mute the notifications of a conversation */
+"Mute" = "Mute";
+
 /* No comment provided by engineer. */
 "Mute all notifications" = "Mute all notifications";
 
 /* No comment provided by engineer. */
 "Mute others" = "Mute others";
 
+/* Mute the notifications of a conversation until a picked date and time */
+"Mute until…" = "Mute until…";
+
+/* Accessibility label for the icon of a muted conversation */
+"Muted" = "Muted";
+
 /* No comment provided by engineer. */
 "Muted by a moderator" = "Muted by a moderator";
+
+/* Muted until 15:30 */
+"Muted until %@" = "Muted until %@";
 
 /* No comment provided by engineer. */
 "My location" = "My location";
@@ -2652,6 +2664,9 @@
 
 /* No comment provided by engineer. */
 "Unknown error occurred" = "Unknown error occurred";
+
+/* Unmute the notifications of a conversation */
+"Unmute" = "Unmute";
 
 /* No comment provided by engineer. */
 "Unpin" = "Unpin";

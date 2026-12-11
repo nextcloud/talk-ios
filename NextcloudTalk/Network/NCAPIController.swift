@@ -613,6 +613,24 @@ class NCAPIController: NSObject, NKCommonDelegate {
     }
 
     @MainActor
+    public func setMuteUntil(_ muteUntil: Int?, forRoom token: String, forAccount account: TalkAccount) async throws -> NCRoom? {
+        guard let apiSessionManager = self.getAPISessionManager(forAccountId: account.accountId),
+              let encodedToken = token.addingPercentEncoding(withAllowedCharacters: .urlHostAllowed)
+        else { return nil }
+
+        let urlString = self.getRequestURL(forConversationEndpoint: "room/\(encodedToken)/mute", forAccount: account)
+        var ocsResponse: OcsResponse
+
+        if let muteUntil {
+            ocsResponse = try await apiSessionManager.postOcs(urlString, account: account, parameters: ["muteUntil": muteUntil])
+        } else {
+            ocsResponse = try await apiSessionManager.deleteOcs(urlString, account: account)
+        }
+
+        return NCRoom(dictionary: ocsResponse.dataDict, andAccountId: account.accountId)
+    }
+
+    @MainActor
     public func setNotificationLevel(level: NCRoomNotificationLevel, forRoom token: String, forAccount account: TalkAccount) async -> Bool {
         guard let apiSessionManager = self.getAPISessionManager(forAccountId: account.accountId),
               let encodedToken = token.addingPercentEncoding(withAllowedCharacters: .urlHostAllowed)
