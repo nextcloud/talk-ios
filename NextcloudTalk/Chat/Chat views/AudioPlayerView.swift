@@ -100,8 +100,10 @@ class AudioPlayerView: UIView {
         self.playbackRate = playbackRate
         setPlayPauseButton(playing: playing)
         slider.isEnabled = true
-        slider.value = Float(progress)
-        slider.maximumValue = Float(maxValue)
+        if !slider.isTracking {
+            slider.maximumValue = Float(maxValue)
+            slider.value = Float(progress)
+        }
         setDurationLabel(progress: progress, duration: maxValue)
         slider.setNeedsLayout()
     }

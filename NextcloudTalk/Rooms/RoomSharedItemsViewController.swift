@@ -640,6 +640,7 @@ class RoomSharedItemsViewController: UIViewController,
     }
 
     private func startAudioPlayback(_ player: AVAudioPlayer) {
+        VoiceMessagePlayback.shared.stop()
         let session = AVAudioSession.sharedInstance()
         try? session.setCategory(.playback)
         try? session.setActive(true)

@@ -11,6 +11,8 @@
     // RoomsTableViewController must not tear the pending chat down.
     private weak var pendingChatViewController: ChatViewController?
 
+    private var voiceBar: VoiceMessageBar?
+
     override func viewDidLoad() {
         super.viewDidLoad()
         self.delegate = self
@@ -19,11 +21,45 @@
         // As we always show the columns on iPads, we don't need gesture support
         self.presentsWithGesture = false
 
+        NotificationCenter.default.addObserver(self, selector: #selector(updateVoiceBar), name: VoiceMessagePlayback.didChange, object: VoiceMessagePlayback.shared)
+        updateVoiceBar()
+
         for viewController in self.viewControllers {
             if let navController = viewController as? UINavigationController {
                 navController.delegate = self
             }
         }
+    }
+
+    // Reserve the space once for both columns, including while UIKit collapses
+    // the detail navigation stack into the conversation list.
+    private func updateVoiceBar() {
+        let playback = VoiceMessagePlayback.shared
+        if playback.player == nil {
+            if let voiceBar {
+                voiceBar.removeFromSuperview()
+                self.voiceBar = nil
+                additionalSafeAreaInsets.top -= VoiceMessageBar.height
+            }
+            return
+        }
+
+        if voiceBar == nil {
+            let bar = VoiceMessageBar(frame: .zero)
+            voiceBar = bar
+            view.addSubview(bar)
+            additionalSafeAreaInsets.top += VoiceMessageBar.height
+            view.setNeedsLayout()
+        }
+        voiceBar?.update(from: playback)
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        guard let voiceBar else { return }
+        let height = VoiceMessageBar.height
+        voiceBar.frame = CGRect(x: 0, y: view.safeAreaInsets.top - height, width: view.bounds.width, height: height)
+        view.bringSubviewToFront(voiceBar)
     }
 
     func navigationController(_ navigationController: UINavigationController, didShow viewController: UIViewController, animated: Bool) {
