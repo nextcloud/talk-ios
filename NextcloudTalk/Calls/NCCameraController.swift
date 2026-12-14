@@ -33,6 +33,8 @@ class NCCameraController: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
     private var session: AVCaptureSession?
     // Configuration on the concurrent global queue let two switchCamera calls interleave remove and add
     private let sessionQueue = DispatchQueue(label: "talk.camera.session", qos: .userInitiated)
+    // AVFoundation requires a serial queue, a concurrent one never counts as busy so late frames are not discarded
+    private let videoQueue = DispatchQueue(label: "talk.camera.video", qos: .userInteractive)
     // Only accessed on sessionQueue
     private var captureEnabled: Bool
 
@@ -93,7 +95,8 @@ class NCCameraController: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
         metalDevice = MTLCreateSystemDefaultDevice()
         metalCommandQueue = metalDevice.makeCommandQueue()
 
-        context = CIContext(mtlDevice: metalDevice)
+        // Every video frame is new, so caching intermediates only costs memory
+        context = CIContext(mtlDevice: metalDevice, options: [.cacheIntermediates: false])
     }
 
     func initVisionRequests() {
@@ -237,7 +240,7 @@ class NCCameraController: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
 
             let output = AVCaptureVideoDataOutput()
             output.alwaysDiscardsLateVideoFrames = true
-            output.setSampleBufferDelegate(self, queue: .global(qos: .userInteractive))
+            output.setSampleBufferDelegate(self, queue: self.videoQueue)
 
             self.session?.addOutput(output)
             output.connections.first?.videoOrientation = .portrait
@@ -278,7 +281,7 @@ class NCCameraController: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
     // MARK: - Public switches
 
     public func enableBackgroundBlur(enable: Bool) {
-        DispatchQueue.global(qos: .userInteractive).async {
+        videoQueue.async {
             self.backgroundBlurEnabled = enable
             NCUserDefaults.setBackgroundBlurEnabled(enable)
         }
@@ -334,7 +337,8 @@ class NCCameraController: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
             // Process the images.
             if let newImage = blend(original: frameImage, mask: maskPixelBuffer) {
                 context.render(newImage, to: pixelBuffer)
-                frameImage = newImage
+                // Preview the rendered buffer, reusing newImage would run the whole blur again
+                frameImage = CIImage(cvPixelBuffer: pixelBuffer)
             }
         }
 
