@@ -719,6 +719,9 @@
 "Copy" = "Copy";
 
 /* No comment provided by engineer. */
+"Copy link" = "Copy link";
+
+/* No comment provided by engineer. */
 "Copy message link" = "Copy message link";
 
 /* No comment provided by engineer. */
@@ -1473,6 +1476,9 @@
 
 /* No comment provided by engineer. */
 "Linked file" = "Linked file";
+
+/* Category of shared items in a conversation: messages containing links */
+"Links" = "Links";
 
 /* No comment provided by engineer. */
 "Load more results" = "Load more results";
@@ -2319,6 +2325,9 @@
 
 /* No comment provided by engineer. */
 "Short absence status is too long" = "Short absence status is too long";
+
+/* Context menu action to show a shared item in the conversation */
+"Show in chat" = "Show in chat";
 
 /* No comment provided by engineer. */
 "Show more…" = "Show more…";
