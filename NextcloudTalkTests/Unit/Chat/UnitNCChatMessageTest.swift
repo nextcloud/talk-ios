@@ -305,4 +305,57 @@ final class UnitNCChatMessageTest: TestBaseRealm {
         let parameters = (existingMessage.messageParameters as? [String: Any])?["actor"] as? [String: String]
         XCTAssertEqual(try XCTUnwrap(parameters)["name"], "bob")
     }
+
+    // MARK: - Editing
+
+    private func editableMessage(fromActorId actorId: String, inRoom room: NCRoom, moderatorsEditMessages: Bool?, federatedChatConfig: [String: Any]? = nil) -> Bool {
+        var chatConfig: [String: Any] = [:]
+        chatConfig["moderators-edit-messages"] = moderatorsEditMessages
+        let spreed: [String: Any] = ["features": ["edit-messages"], "config": ["chat": chatConfig]]
+        NCDatabaseManager.sharedInstance().setServerCapabilities(["capabilities": ["spreed": spreed]], forAccountId: TestBaseRealm.fakeAccountId)
+
+        if let federatedChatConfig {
+            let federatedSpreed: [String: Any] = ["features": ["edit-messages"], "config": ["chat": federatedChatConfig]]
+            NCDatabaseManager.sharedInstance().setFederatedCapabilities(federatedSpreed, forAccountId: TestBaseRealm.fakeAccountId, remoteServer: room.remoteServer, roomToken: room.token, withProxyHash: "proxyHash")
+        }
+
+        let dict: [String: Any] = ["id": 1, "token": room.token ?? "", "message": "Hi", "messageType": kMessageTypeComment,
+                                   "actorType": "users", "actorId": actorId, "timestamp": Int(Date().timeIntervalSince1970)]
+        let message = NCChatMessage(dictionary: dict, andAccountId: TestBaseRealm.fakeAccountId)!
+        let account = NCDatabaseManager.sharedInstance().talkAccount(forAccountId: TestBaseRealm.fakeAccountId)!
+
+        return message.isEditable(for: account, in: room)
+    }
+
+    private func addModeratedRoom(federated: Bool = false) -> NCRoom {
+        return addRoom(withToken: "editToken") { room in
+            room.type = .group
+            room.participantType = .moderator
+            if federated {
+                room.remoteServer = "https://remote.example.com"
+                room.remoteToken = "editToken"
+            }
+        }
+    }
+
+    func testModeratorCanEditOthersMessagesWhenAllowedOrMissing() {
+        let room = addModeratedRoom()
+
+        XCTAssertTrue(editableMessage(fromActorId: "otherUser", inRoom: room, moderatorsEditMessages: true))
+        XCTAssertTrue(editableMessage(fromActorId: "otherUser", inRoom: room, moderatorsEditMessages: nil))
+    }
+
+    func testModeratorCannotEditOthersMessagesWhenDisabled() {
+        let room = addModeratedRoom()
+
+        XCTAssertFalse(editableMessage(fromActorId: "otherUser", inRoom: room, moderatorsEditMessages: false))
+        XCTAssertTrue(editableMessage(fromActorId: TestConstants.username, inRoom: room, moderatorsEditMessages: false))
+    }
+
+    func testFederatedRoomUsesRemoteModeratorsEditMessages() {
+        let room = addModeratedRoom(federated: true)
+
+        XCTAssertFalse(editableMessage(fromActorId: "otherUser", inRoom: room, moderatorsEditMessages: true, federatedChatConfig: ["moderators-edit-messages": false]))
+        XCTAssertTrue(editableMessage(fromActorId: "otherUser", inRoom: room, moderatorsEditMessages: false, federatedChatConfig: [:]))
+    }
 }
