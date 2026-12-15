@@ -302,9 +302,21 @@ class NCCameraController: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
         let scaleY = originalImage.extent.height / maskImage.extent.height
         maskImage = maskImage.transformed(by: .init(scaleX: scaleX, y: scaleY))
 
+        // Blur only the background pixels, so the person's colours don't bleed into it as a glow around the silhouette
+        let inverseMask = maskImage.applyingFilter("CIColorInvert")
+        let backgroundOnly = originalImage.applyingFilter("CIBlendWithRedMask", parameters: [
+            kCIInputBackgroundImageKey: CIImage.empty(),
+            kCIInputMaskImageKey: inverseMask
+        ])
+
         // Use "clampedToExtent()" to prevent black borders after applying the gaussian blur
         // Make sure to crop the image back afterwards to its original size, otherwise the result is disorted
-        let backgroundImage = originalImage.clampedToExtent().applyingGaussianBlur(sigma: 8).cropped(to: originalImage.extent)
+        // Unpremultiplying normalises the blur by the blurred background weight
+        let backgroundImage = backgroundOnly.clampedToExtent()
+            .applyingGaussianBlur(sigma: 8)
+            .cropped(to: originalImage.extent)
+            .unpremultiplyingAlpha()
+            .settingAlphaOne(in: originalImage.extent)
 
         // Blend the original, background, and mask images.
         let blendFilter = CIFilter.blendWithRedMask()
