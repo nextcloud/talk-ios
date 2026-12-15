@@ -47,6 +47,11 @@ import UIKit
         cancelButton.translatesAutoresizingMaskIntoConstraints = false
         cancelButton.titleLabel?.font = .boldSystemFont(ofSize: 15)
         cancelButton.setImage(UIImage(systemName: "xmark.circle"), for: .normal)
+
+        if #available(iOS 26.0, *) {
+            cancelButton.tintColor = .label
+        }
+
         cancelButton.addTarget(self, action: #selector(dismiss), for: .touchUpInside)
 
         return cancelButton
