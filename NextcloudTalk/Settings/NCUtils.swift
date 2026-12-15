@@ -171,7 +171,7 @@ import AVFoundation
     // Same as getMessageLinks in spreed (src/utils/message.ts), so the links match what the server indexed
     private static let markdownCodeRegex = try? NSRegularExpression(pattern: "^```.*?^```|^~~~.*?^~~~|`[^`\\n]*`",
                                                                      options: [.anchorsMatchLines, .dotMatchesLineSeparators])
-    private static let linkRegex = try? NSRegularExpression(pattern: #"(?:(?:\s|^)(https?://[-A-Z0-9+_.]+(?::[0-9]+)?(?:/[-A-Z0-9+&@#%?=~_|!:,.;()]*)*)(?=\s|$))|(?:\[[^\]\n]*\]\((https?://[-A-Z0-9+_.]+(?::[0-9]+)?(?:/[-A-Z0-9+&@#%?=~_|!:,.;()]*)*)\))"#,
+    private static let linkRegex = try? NSRegularExpression(pattern: #"(?:(?:\s|^)(https?://[-A-Z0-9+_.]+(?::[0-9]+)?(?:/[-A-Z0-9+&@#%?=~_|!:,.;()]*)*)(?=\s|$))|(?:\[[^\[\]\n]*\]\((https?://[-A-Z0-9+_.]+(?::[0-9]+)?(?:/[-A-Z0-9+&@#%?=~_|!:,.;()]*)*)\))"#,
                                                             options: [.caseInsensitive, .anchorsMatchLines])
 
     /// The unique plain and markdown links of a message, outside of code
