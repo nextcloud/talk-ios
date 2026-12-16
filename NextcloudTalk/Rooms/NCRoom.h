@@ -79,6 +79,7 @@ extern NSString * const NCRoomObjectTypeClassifiedPersist;
 @property (nonatomic, assign) NSInteger hiddenPinnedId;
 @property (nonatomic, assign) BOOL hasScheduledMessages;
 @property (nonatomic, assign) NCRoomAttribute attributes;
+@property (nonatomic, assign) NSInteger muteUntil;
 @property RLMArray<RLMString> *tagIds;
 
 + (instancetype _Nullable)roomWithDictionary:(NSDictionary * _Nullable)roomDict andAccountId:(NSString * _Nullable)accountId;
