@@ -158,4 +158,47 @@ final class UnitExternalSignalingControllerTest: TestBaseRealm {
         XCTAssertEqual(payload["substream"] as? Int, 0)
         XCTAssertEqual(payload["temporal"] as? Int, 2)
     }
+
+    // MARK: - Control messages
+
+    // Content of a "control" message as sent by web, its data has no type
+    private func forceMuteControlMessage(fromSessionId: String, peerId: String) -> [AnyHashable: Any] {
+        return [
+            "sender": ["type": "session", "sessionid": fromSessionId],
+            "data": ["action": "forceMute", "peerId": peerId]
+        ]
+    }
+
+    func testControlMessageWithoutTypeIsForwardedToDelegate() throws {
+        let delegate = SignalingControllerDelegateMock()
+        signalingController.delegate = delegate
+
+        signalingController.messageReceived(messageDict: forceMuteControlMessage(fromSessionId: "moderator", peerId: "own"))
+
+        XCTAssertEqual(delegate.receivedSignalingMessages.count, 1)
+    }
+
+    func testForceMuteControlMessageIsParsed() throws {
+        let messageDict = forceMuteControlMessage(fromSessionId: "moderator", peerId: "own")
+        let message = NCSignalingMessage.messageFromExternalSignalingJSONDictionary(messageDict)
+        let controlMessage = try XCTUnwrap(message as? NCControlMessage)
+
+        XCTAssertEqual(controlMessage.messageType(), .control)
+        XCTAssertEqual(controlMessage.from, "moderator")
+        XCTAssertEqual(controlMessage.payload["action"] as? String, "forceMute")
+        XCTAssertEqual(controlMessage.payload["peerId"] as? String, "own")
+    }
+}
+
+private class SignalingControllerDelegateMock: NSObject, NCExternalSignalingControllerDelegate {
+    var receivedSignalingMessages = [[AnyHashable: Any]]()
+
+    func externalSignalingController(_ externalSignalingController: NCExternalSignalingController, didReceivedSignalingMessage signalingMessageDict: [AnyHashable: Any]) {
+        receivedSignalingMessages.append(signalingMessageDict)
+    }
+
+    func externalSignalingController(_ externalSignalingController: NCExternalSignalingController, didReceivedParticipantListMessage participantListMessageDict: [AnyHashable: Any]) {}
+    func externalSignalingControllerShouldRejoinCall(_ externalSignalingController: NCExternalSignalingController) {}
+    func externalSignalingControllerWillRejoinCall(_ externalSignalingController: NCExternalSignalingController) {}
+    func externalSignalingController(_ externalSignalingController: NCExternalSignalingController, shouldSwitchToCall roomToken: String) {}
 }

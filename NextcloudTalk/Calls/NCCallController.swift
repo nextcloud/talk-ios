@@ -1612,6 +1612,11 @@ internal class NCCallController: NSObject, NCPeerConnectionDelegate, NCSignaling
                     "peerId": peer.peerId
                 ]
 
+                if let externalSignalingController = self.externalSignalingController {
+                    externalSignalingController.sendControlMessage(payload, toSessionId: peer.peerId)
+                    continue
+                }
+
                 let message = NCControlMessage(from: self.signalingSessionId,
                                                to: peer.peerId,
                                                sid: peer.sid,
@@ -1620,11 +1625,7 @@ internal class NCCallController: NSObject, NCPeerConnectionDelegate, NCSignaling
 
                 guard let message else { continue }
 
-                if let externalSignalingController = self.externalSignalingController {
-                    externalSignalingController.sendCallMessage(message)
-                } else {
-                    self.signalingController.send(message)
-                }
+                self.signalingController.send(message)
             }
         }
     }
