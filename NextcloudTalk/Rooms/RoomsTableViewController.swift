@@ -334,7 +334,12 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
 
     override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
         if self.traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) {
-            setProfileButton()
+            // Background snapshots toggle the appearance, swapping the bar item there crashed in Auto Layout
+            if profileButton != nil {
+                updateProfileButtonImage()
+            } else {
+                setProfileButton()
+            }
             setupNavigationBar()
         }
 
