@@ -20,6 +20,7 @@ NSString * const kMessageTypeVoiceMessage   = @"voice-message";
 NSString * const kSharedItemTypeAudio       = @"audio";
 NSString * const kSharedItemTypeDeckcard    = @"deckcard";
 NSString * const kSharedItemTypeFile        = @"file";
+NSString * const kSharedItemTypeLink        = @"link";
 NSString * const kSharedItemTypeLocation    = @"location";
 NSString * const kSharedItemTypeMedia       = @"media";
 NSString * const kSharedItemTypeOther       = @"other";

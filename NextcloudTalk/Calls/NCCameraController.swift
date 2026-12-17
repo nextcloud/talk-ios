@@ -33,6 +33,8 @@ class NCCameraController: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
     private var session: AVCaptureSession?
     // Configuration on the concurrent global queue let two switchCamera calls interleave remove and add
     private let sessionQueue = DispatchQueue(label: "talk.camera.session", qos: .userInitiated)
+    // AVFoundation requires a serial queue, a concurrent one never counts as busy so late frames are not discarded
+    private let videoQueue = DispatchQueue(label: "talk.camera.video", qos: .userInteractive)
     // Only accessed on sessionQueue
     private var captureEnabled: Bool
 
@@ -93,7 +95,8 @@ class NCCameraController: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
         metalDevice = MTLCreateSystemDefaultDevice()
         metalCommandQueue = metalDevice.makeCommandQueue()
 
-        context = CIContext(mtlDevice: metalDevice)
+        // Every video frame is new, so caching intermediates only costs memory
+        context = CIContext(mtlDevice: metalDevice, options: [.cacheIntermediates: false])
     }
 
     func initVisionRequests() {
@@ -237,7 +240,7 @@ class NCCameraController: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
 
             let output = AVCaptureVideoDataOutput()
             output.alwaysDiscardsLateVideoFrames = true
-            output.setSampleBufferDelegate(self, queue: .global(qos: .userInteractive))
+            output.setSampleBufferDelegate(self, queue: self.videoQueue)
 
             self.session?.addOutput(output)
             output.connections.first?.videoOrientation = .portrait
@@ -278,7 +281,7 @@ class NCCameraController: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
     // MARK: - Public switches
 
     public func enableBackgroundBlur(enable: Bool) {
-        DispatchQueue.global(qos: .userInteractive).async {
+        videoQueue.async {
             self.backgroundBlurEnabled = enable
             NCUserDefaults.setBackgroundBlurEnabled(enable)
         }
@@ -302,9 +305,21 @@ class NCCameraController: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
         let scaleY = originalImage.extent.height / maskImage.extent.height
         maskImage = maskImage.transformed(by: .init(scaleX: scaleX, y: scaleY))
 
+        // Blur only the background pixels, so the person's colours don't bleed into it as a glow around the silhouette
+        let inverseMask = maskImage.applyingFilter("CIColorInvert")
+        let backgroundOnly = originalImage.applyingFilter("CIBlendWithRedMask", parameters: [
+            kCIInputBackgroundImageKey: CIImage.empty(),
+            kCIInputMaskImageKey: inverseMask
+        ])
+
         // Use "clampedToExtent()" to prevent black borders after applying the gaussian blur
         // Make sure to crop the image back afterwards to its original size, otherwise the result is disorted
-        let backgroundImage = originalImage.clampedToExtent().applyingGaussianBlur(sigma: 8).cropped(to: originalImage.extent)
+        // Unpremultiplying normalises the blur by the blurred background weight
+        let backgroundImage = backgroundOnly.clampedToExtent()
+            .applyingGaussianBlur(sigma: 8)
+            .cropped(to: originalImage.extent)
+            .unpremultiplyingAlpha()
+            .settingAlphaOne(in: originalImage.extent)
 
         // Blend the original, background, and mask images.
         let blendFilter = CIFilter.blendWithRedMask()
@@ -334,7 +349,8 @@ class NCCameraController: NSObject, AVCaptureVideoDataOutputSampleBufferDelegate
             // Process the images.
             if let newImage = blend(original: frameImage, mask: maskPixelBuffer) {
                 context.render(newImage, to: pixelBuffer)
-                frameImage = newImage
+                // Preview the rendered buffer, reusing newImage would run the whole blur again
+                frameImage = CIImage(cvPixelBuffer: pixelBuffer)
             }
         }
 

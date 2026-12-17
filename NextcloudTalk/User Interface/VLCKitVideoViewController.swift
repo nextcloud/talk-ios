@@ -11,7 +11,7 @@ import MobileVLCKit
     @objc func vlckitVideoViewControllerDismissed(_ controller: VLCKitVideoViewController)
 }
 
-@objcMembers class VLCKitVideoViewController: UIViewController, VLCMediaPlayerDelegate {
+@objcMembers class VLCKitVideoViewController: UIViewController, VLCMediaPlayerDelegate, UIGestureRecognizerDelegate {
 
     public weak var delegate: VLCKitVideoViewControllerDelegate?
 
@@ -79,6 +79,17 @@ import MobileVLCKit
 
         // Set close button icon as template
         self.closeButton.setImage(UIImage(systemName: "xmark"), for: .normal)
+
+        // Toggles the controls, on the container because the video view does not cover the letterbox
+        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(toggleControls))
+        tapGesture.delegate = self
+        self.videoViewContainer.addGestureRecognizer(tapGesture)
+        tapGesture.require(toFail: self.videoViewContainer.doubleTapGestureRecognizer)
+    }
+
+    // VLC adds its own tap recognizer to the drawable's superview (our scroll view), which would otherwise win over ours
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+        return true
     }
 
     @objc private func dismissViewController() {
@@ -98,11 +109,6 @@ import MobileVLCKit
         // A zero size fills the container until VLC reports the video size
         self.videoViewContainer.setContent(self.videoView, size: self.mediaPlayer?.videoSize ?? .zero)
         self.mediaPlayer?.drawable = self.videoView
-
-        // Toggles the controls, on the container because the video view does not cover the letterbox
-        let tapGesture = UITapGestureRecognizer(target: self, action: #selector(toggleControls))
-        self.videoViewContainer.addGestureRecognizer(tapGesture)
-        tapGesture.require(toFail: self.videoViewContainer.doubleTapGestureRecognizer)
 
         self.resetMedia(drawFirstFrame: true)
     }
