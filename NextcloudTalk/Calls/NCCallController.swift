@@ -90,7 +90,24 @@ internal class NCCallController: NSObject, NCPeerConnectionDelegate, NCSignaling
       "internal": #BOOLEAN#,
       "participantPermissions": #INTEGER#,
      */
-    private var usersInRoom = [[String: Any]]()
+    private var usersInRoom = [[String: Any]]() {
+        didSet {
+            let hasOtherOwnSessionInCall = self.usersInRoom.contains { user in
+                let isOwnUser = user["userId"] as? String == self.account.userId
+                let isOtherSession = user["sessionId"] as? String != self.signalingSessionId
+                let isInCall = (user["inCall"] as? Int ?? 0) > 0
+
+                return isOwnUser && isOtherSession && isInCall
+            }
+
+            DispatchQueue.main.async {
+                self.hasOtherOwnSessionInCall = hasOtherOwnSessionInCall
+            }
+        }
+    }
+
+    // Main thread only: the user is in the call with another device too
+    public private(set) var hasOtherOwnSessionInCall = false
 
     /*
      // Used for internal signaling, API call
@@ -1612,6 +1629,11 @@ internal class NCCallController: NSObject, NCPeerConnectionDelegate, NCSignaling
                     "peerId": peer.peerId
                 ]
 
+                if let externalSignalingController = self.externalSignalingController {
+                    externalSignalingController.sendControlMessage(payload, toSessionId: peer.peerId)
+                    continue
+                }
+
                 let message = NCControlMessage(from: self.signalingSessionId,
                                                to: peer.peerId,
                                                sid: peer.sid,
@@ -1620,11 +1642,7 @@ internal class NCCallController: NSObject, NCPeerConnectionDelegate, NCSignaling
 
                 guard let message else { continue }
 
-                if let externalSignalingController = self.externalSignalingController {
-                    externalSignalingController.sendCallMessage(message)
-                } else {
-                    self.signalingController.send(message)
-                }
+                self.signalingController.send(message)
             }
         }
     }
