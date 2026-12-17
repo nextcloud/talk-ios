@@ -33,7 +33,7 @@
 
     // Reserve the space once for both columns, including while UIKit collapses
     // the detail navigation stack into the conversation list.
-    private func updateVoiceBar() {
+    @objc private func updateVoiceBar() {
         let playback = VoiceMessagePlayback.shared
         if playback.player == nil {
             if let voiceBar {

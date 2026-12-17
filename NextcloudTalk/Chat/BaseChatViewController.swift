@@ -2470,7 +2470,7 @@ import Toast
         .init(roomId: room.internalId, fileId: file.parameterId, path: file.path)
     }
 
-    private func refreshVoiceMessages() {
+    @objc private func refreshVoiceMessages() {
         guard let tableView = self.tableView else { return }
         for case let cell as BaseChatTableViewCell in tableView.visibleCells {
             if let view = cell.audioPlayerView, let file = cell.message?.file() {
