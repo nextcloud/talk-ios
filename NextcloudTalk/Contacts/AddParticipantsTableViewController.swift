@@ -69,7 +69,7 @@ class AddParticipantsTableViewController: UITableViewController, UISearchBarDele
         searchController.searchResultsUpdater = self
         searchController.searchBar.sizeToFit()
 
-        self.navigationItem.searchController = searchController
+        self.setSearchController(searchController, inHeaderOf: self.tableView)
 
         NCAppBranding.styleViewController(self)
 
