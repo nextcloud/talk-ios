@@ -638,7 +638,7 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
                     accountImage = image
                 }
 
-                let switchAccountAction = UIAction(title: accountName, image: accountImage, identifier: nil) { _ in
+                let switchAccountAction = UIAction(title: accountName, image: menuImage(from: accountImage), identifier: nil) { _ in
                     NCSettingsController.sharedInstance().setActiveAccountWithAccountId(account.accountId)
                 }
 
@@ -657,7 +657,7 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
                 if let image = accountImage {
                     accountImage = NCUtils.roundedImage(fromImage: image, traitCollection: self.traitCollection)
                 }
-                let activeAccountAction = UIAction(title: activeAccount.userDisplayName, image: accountImage, identifier: nil) { _ in }
+                let activeAccountAction = UIAction(title: activeAccount.userDisplayName, image: menuImage(from: accountImage), identifier: nil) { _ in }
                 activeAccountAction.subtitle = activeAccount.server.replacingOccurrences(of: "https://", with: "")
                 activeAccountAction.state = .on
                 inactiveAccounts.insert(activeAccountAction, at: 0)
@@ -675,6 +675,12 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
         }
 
         return inactiveAccountMenuDeferred
+    }
+
+    private func menuImage(from image: UIImage?) -> UIImage? {
+        guard NCUtils.isiOSAppOnMac() else { return image }
+        // On macOS, menu images are shown at their full size instead of being scaled down to fit the menu
+        return NCUtils.renderAspectImage(image: image, ofSize: CGSize(width: 24, height: 24), centerImage: true)
     }
 
     private func updateAccountPickerMenu() {
