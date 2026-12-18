@@ -1965,6 +1965,9 @@
 /* Start playing a video */
 "Play" = "Play";
 
+/* Voice message playback speed */
+"Playback speed" = "Playback speed";
+
 /* No comment provided by engineer. */
 "Please check that you entered a valid server address." = "Please check that you entered a valid server address.";
 
