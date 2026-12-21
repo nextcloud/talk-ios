@@ -12,10 +12,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>%ld بوتات نشطة</string>
 			<key>one</key>
-			<string>%ld active bot</string>
+			<string>%ld بوت نشط</string>
+			<key>two</key>
+			<string>%ld بوتات نشطة</string>
+			<key>few</key>
+			<string>%ld بوتات نشطة</string>
+			<key>many</key>
+			<string>%ld بوتات نشطة</string>
 			<key>other</key>
-			<string>%ld active bots</string>
+			<string>%ld بوتات نشطة</string>
 		</dict>
 	</dict>
 	<key>%d votes</key>
@@ -52,10 +60,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>فشل إرسال %ld ملفات</string>
 			<key>one</key>
-			<string>%ld file failed to send</string>
+			<string>فشل إرسال %ld ملف</string>
+			<key>two</key>
+			<string>فشل إرسال %ld ملفات</string>
+			<key>few</key>
+			<string>فشل إرسال %ld ملفات</string>
+			<key>many</key>
+			<string>فشل إرسال %ld ملفات</string>
 			<key>other</key>
-			<string>%ld files failed to send</string>
+			<string>فشل إرسال %ld ملفات</string>
 		</dict>
 	</dict>
 	<key>%ld participants</key>
@@ -92,10 +108,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>%ld مشاركين في هذه المكالمة</string>
 			<key>one</key>
-			<string>%ld participant in this call</string>
+			<string>%ld مشارك في هذه المكالمة</string>
+			<key>two</key>
+			<string>%ld مشاركين في هذه المكالمة</string>
+			<key>few</key>
+			<string>%ld مشاركين في هذه المكالمة</string>
+			<key>many</key>
+			<string>%ld مشاركين في هذه المكالمة</string>
 			<key>other</key>
-			<string>%ld participants in this call</string>
+			<string>%ld مشاركين في هذه المكالمة</string>
 		</dict>
 	</dict>
 	<key>%d minutes ago</key>
@@ -252,10 +276,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>سيتم حذف هذه المحادثة تلقائيًا للجميع بعد %ld أيام من عدم النشاط.</string>
 			<key>one</key>
-			<string>This conversation will be automatically deleted for everyone in %ld day of no activity.</string>
+			<string>سيتم حذف هذه المحادثة تلقائيًا للجميع بعد %ld يوم من عدم النشاط.</string>
+			<key>two</key>
+			<string>سيتم حذف هذه المحادثة تلقائيًا للجميع بعد %ld أيام من عدم النشاط.</string>
+			<key>few</key>
+			<string>سيتم حذف هذه المحادثة تلقائيًا للجميع بعد %ld أيام من عدم النشاط.</string>
+			<key>many</key>
+			<string>سيتم حذف هذه المحادثة تلقائيًا للجميع بعد %ld أيام من عدم النشاط.</string>
 			<key>other</key>
-			<string>This conversation will be automatically deleted for everyone in %ld days of no activity.</string>
+			<string>سيتم حذف هذه المحادثة تلقائيًا للجميع بعد %ld أيام من عدم النشاط.</string>
 		</dict>
 	</dict>
 	<key>%ld replies</key>
@@ -268,10 +300,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>%ld ردود</string>
 			<key>one</key>
-			<string>%ld reply</string>
+			<string>%ld رد</string>
+			<key>two</key>
+			<string>%ld ردود</string>
+			<key>few</key>
+			<string>%ld ردود</string>
+			<key>many</key>
+			<string>%ld ردود</string>
 			<key>other</key>
-			<string>%ld replies</string>
+			<string>%ld ردود</string>
 		</dict>
 	</dict>
 	<key>Password needs to be at least %d characters long</key>
@@ -284,10 +324,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
+			<key>zero</key>
+			<string>يجب أن تتكون كلمة المرور من %d أحرف على الأقل</string>
 			<key>one</key>
-			<string>Password needs to be at least %d character long</string>
+			<string>يجب أن تتكون كلمة المرور من %d حرف على الأقل</string>
+			<key>two</key>
+			<string>يجب أن تتكون كلمة المرور من %d أحرف على الأقل</string>
+			<key>few</key>
+			<string>يجب أن تتكون كلمة المرور من %d أحرف على الأقل</string>
+			<key>many</key>
+			<string>يجب أن تتكون كلمة المرور من %d أحرف على الأقل</string>
 			<key>other</key>
-			<string>Password needs to be at least %d characters long</string>
+			<string>يجب أن تتكون كلمة المرور من %d أحرف على الأقل</string>
 		</dict>
 	</dict>
 	<key>Uploading %ld elements</key>
@@ -300,10 +348,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>جارٍ رفع %ld عناصر</string>
 			<key>one</key>
-			<string>Uploading %ld element</string>
+			<string>جارٍ رفع %ld عنصر</string>
+			<key>two</key>
+			<string>جارٍ رفع %ld عناصر</string>
+			<key>few</key>
+			<string>جارٍ رفع %ld عناصر</string>
+			<key>many</key>
+			<string>جارٍ رفع %ld عناصر</string>
 			<key>other</key>
-			<string>Uploading %ld elements</string>
+			<string>جارٍ رفع %ld عناصر</string>
 		</dict>
 	</dict>
 	<key>%ld conversations with unread messages</key>
@@ -316,10 +372,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>%ld محادثات بها رسائل غير مقروءة</string>
 			<key>one</key>
-			<string>%ld conversation with unread messages</string>
+			<string>%ld محادثة بها رسائل غير مقروءة</string>
+			<key>two</key>
+			<string>%ld محادثات بها رسائل غير مقروءة</string>
+			<key>few</key>
+			<string>%ld محادثات بها رسائل غير مقروءة</string>
+			<key>many</key>
+			<string>%ld محادثات بها رسائل غير مقروءة</string>
 			<key>other</key>
-			<string>%ld conversations with unread messages</string>
+			<string>%ld محادثات بها رسائل غير مقروءة</string>
 		</dict>
 	</dict>
 	<key>%ld days</key>
@@ -332,10 +396,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>%ld أيام</string>
 			<key>one</key>
-			<string>%ld day</string>
+			<string>%ld يوم</string>
+			<key>two</key>
+			<string>%ld أيام</string>
+			<key>few</key>
+			<string>%ld أيام</string>
+			<key>many</key>
+			<string>%ld أيام</string>
 			<key>other</key>
-			<string>%ld days</string>
+			<string>%ld أيام</string>
 		</dict>
 	</dict>
 	<key>%ld hours</key>
@@ -348,10 +420,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>%ld ساعات</string>
 			<key>one</key>
-			<string>%ld hour</string>
+			<string>%ld ساعة</string>
+			<key>two</key>
+			<string>%ld ساعات</string>
+			<key>few</key>
+			<string>%ld ساعات</string>
+			<key>many</key>
+			<string>%ld ساعات</string>
 			<key>other</key>
-			<string>%ld hours</string>
+			<string>%ld ساعات</string>
 		</dict>
 	</dict>
 	<key>%ld minutes</key>
@@ -364,10 +444,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>%ld دقائق</string>
 			<key>one</key>
-			<string>%ld minute</string>
+			<string>%ld دقيقة</string>
+			<key>two</key>
+			<string>%ld دقائق</string>
+			<key>few</key>
+			<string>%ld دقائق</string>
+			<key>many</key>
+			<string>%ld دقائق</string>
 			<key>other</key>
-			<string>%ld minutes</string>
+			<string>%ld دقائق</string>
 		</dict>
 	</dict>
 	<key>%1$@, %2$@, %3$@ and %4$ld others will receive invitations</key>
@@ -380,10 +468,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>%4$ld آخرون سيتلقون دعوات</string>
 			<key>one</key>
-			<string>%4$ld other will receive invitations</string>
+			<string>%4$ld آخر سيتلقى دعوات</string>
+			<key>two</key>
+			<string>%4$ld آخرون سيتلقون دعوات</string>
+			<key>few</key>
+			<string>%4$ld آخرون سيتلقون دعوات</string>
+			<key>many</key>
+			<string>%4$ld آخرون سيتلقون دعوات</string>
 			<key>other</key>
-			<string>%4$ld others will receive invitations</string>
+			<string>%4$ld آخرون سيتلقون دعوات</string>
 		</dict>
 	</dict>
 	<key>%1$@, %2$@, %3$@ and %4$ld others are typing…</key>
@@ -396,10 +492,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>%4$ld آخرون يكتبون…</string>
 			<key>one</key>
-			<string>%4$ld other is typing…</string>
+			<string>%4$ld آخر يكتب…</string>
+			<key>two</key>
+			<string>%4$ld آخرون يكتبون…</string>
+			<key>few</key>
+			<string>%4$ld آخرون يكتبون…</string>
+			<key>many</key>
+			<string>%4$ld آخرون يكتبون…</string>
 			<key>other</key>
-			<string>%4$ld others are typing…</string>
+			<string>%4$ld آخرون يكتبون…</string>
 		</dict>
 	</dict>
 	<key>You added {user0} and %ld more participants</key>
@@ -412,10 +516,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>لقد أضفت {user0} و%ld مشاركين آخرين</string>
 			<key>one</key>
-			<string>You added {user0} and %ld more participant</string>
+			<string>لقد أضفت {user0} و%ld مشاركًا آخر</string>
+			<key>two</key>
+			<string>لقد أضفت {user0} و%ld مشاركين آخرين</string>
+			<key>few</key>
+			<string>لقد أضفت {user0} و%ld مشاركين آخرين</string>
+			<key>many</key>
+			<string>لقد أضفت {user0} و%ld مشاركين آخرين</string>
 			<key>other</key>
-			<string>You added {user0} and %ld more participants</string>
+			<string>لقد أضفت {user0} و%ld مشاركين آخرين</string>
 		</dict>
 	</dict>
 	<key>An administrator added you and %ld more participants</key>
@@ -428,10 +540,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>أضافك أحد المسؤولين أنت و%ld مشاركين آخرين</string>
 			<key>one</key>
-			<string>An administrator added you and %ld more participant</string>
+			<string>أضافك أحد المسؤولين أنت و%ld مشاركًا آخر</string>
+			<key>two</key>
+			<string>أضافك أحد المسؤولين أنت و%ld مشاركين آخرين</string>
+			<key>few</key>
+			<string>أضافك أحد المسؤولين أنت و%ld مشاركين آخرين</string>
+			<key>many</key>
+			<string>أضافك أحد المسؤولين أنت و%ld مشاركين آخرين</string>
 			<key>other</key>
-			<string>An administrator added you and %ld more participants</string>
+			<string>أضافك أحد المسؤولين أنت و%ld مشاركين آخرين</string>
 		</dict>
 	</dict>
 	<key>An administrator added {user0} and %ld more participants</key>
@@ -444,10 +564,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>أضاف أحد المسؤولين {user0} و%ld مشاركين آخرين</string>
 			<key>one</key>
-			<string>An administrator added {user0} and %ld more participant</string>
+			<string>أضاف أحد المسؤولين {user0} و%ld مشاركًا آخر</string>
+			<key>two</key>
+			<string>أضاف أحد المسؤولين {user0} و%ld مشاركين آخرين</string>
+			<key>few</key>
+			<string>أضاف أحد المسؤولين {user0} و%ld مشاركين آخرين</string>
+			<key>many</key>
+			<string>أضاف أحد المسؤولين {user0} و%ld مشاركين آخرين</string>
 			<key>other</key>
-			<string>An administrator added {user0} and %ld more participants</string>
+			<string>أضاف أحد المسؤولين {user0} و%ld مشاركين آخرين</string>
 		</dict>
 	</dict>
 	<key>{actor0} added you and %ld more participants</key>
@@ -460,10 +588,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>أضافك {actor0} أنت و%ld مشاركين آخرين</string>
 			<key>one</key>
-			<string>{actor0} added you and %ld more participant</string>
+			<string>أضافك {actor0} أنت و%ld مشاركًا آخر</string>
+			<key>two</key>
+			<string>أضافك {actor0} أنت و%ld مشاركين آخرين</string>
+			<key>few</key>
+			<string>أضافك {actor0} أنت و%ld مشاركين آخرين</string>
+			<key>many</key>
+			<string>أضافك {actor0} أنت و%ld مشاركين آخرين</string>
 			<key>other</key>
-			<string>{actor0} added you and %ld more participants</string>
+			<string>أضافك {actor0} أنت و%ld مشاركين آخرين</string>
 		</dict>
 	</dict>
 	<key>{actor0} added {user0} and %ld more participants</key>
@@ -476,10 +612,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>أضاف {actor0} {user0} و%ld مشاركين آخرين</string>
 			<key>one</key>
-			<string>{actor0} added {user0} and %ld more participant</string>
+			<string>أضاف {actor0} {user0} و%ld مشاركًا آخر</string>
+			<key>two</key>
+			<string>أضاف {actor0} {user0} و%ld مشاركين آخرين</string>
+			<key>few</key>
+			<string>أضاف {actor0} {user0} و%ld مشاركين آخرين</string>
+			<key>many</key>
+			<string>أضاف {actor0} {user0} و%ld مشاركين آخرين</string>
 			<key>other</key>
-			<string>{actor0} added {user0} and %ld more participants</string>
+			<string>أضاف {actor0} {user0} و%ld مشاركين آخرين</string>
 		</dict>
 	</dict>
 	<key>You removed {user0} and %ld more participants</key>
@@ -492,10 +636,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>لقد أزلت {user0} و%ld مشاركين آخرين</string>
 			<key>one</key>
-			<string>You removed {user0} and %ld more participant</string>
+			<string>لقد أزلت {user0} و%ld مشاركًا آخر</string>
+			<key>two</key>
+			<string>لقد أزلت {user0} و%ld مشاركين آخرين</string>
+			<key>few</key>
+			<string>لقد أزلت {user0} و%ld مشاركين آخرين</string>
+			<key>many</key>
+			<string>لقد أزلت {user0} و%ld مشاركين آخرين</string>
 			<key>other</key>
-			<string>You removed {user0} and %ld more participants</string>
+			<string>لقد أزلت {user0} و%ld مشاركين آخرين</string>
 		</dict>
 	</dict>
 	<key>An administrator removed you and %ld more participants</key>
@@ -508,10 +660,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>أزالك أحد المسؤولين أنت و%ld مشاركين آخرين</string>
 			<key>one</key>
-			<string>An administrator removed you and %ld more participant</string>
+			<string>أزالك أحد المسؤولين أنت و%ld مشاركًا آخر</string>
+			<key>two</key>
+			<string>أزالك أحد المسؤولين أنت و%ld مشاركين آخرين</string>
+			<key>few</key>
+			<string>أزالك أحد المسؤولين أنت و%ld مشاركين آخرين</string>
+			<key>many</key>
+			<string>أزالك أحد المسؤولين أنت و%ld مشاركين آخرين</string>
 			<key>other</key>
-			<string>An administrator removed you and %ld more participants</string>
+			<string>أزالك أحد المسؤولين أنت و%ld مشاركين آخرين</string>
 		</dict>
 	</dict>
 	<key>An administrator removed {user0} and %ld more participants</key>
@@ -524,10 +684,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>أزال أحد المسؤولين {user0} و%ld مشاركين آخرين</string>
 			<key>one</key>
-			<string>An administrator removed {user0} and %ld more participant</string>
+			<string>أزال أحد المسؤولين {user0} و%ld مشاركًا آخر</string>
+			<key>two</key>
+			<string>أزال أحد المسؤولين {user0} و%ld مشاركين آخرين</string>
+			<key>few</key>
+			<string>أزال أحد المسؤولين {user0} و%ld مشاركين آخرين</string>
+			<key>many</key>
+			<string>أزال أحد المسؤولين {user0} و%ld مشاركين آخرين</string>
 			<key>other</key>
-			<string>An administrator removed {user0} and %ld more participants</string>
+			<string>أزال أحد المسؤولين {user0} و%ld مشاركين آخرين</string>
 		</dict>
 	</dict>
 	<key>{actor0} removed you and %ld more participants</key>
@@ -540,10 +708,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>أزالك {actor0} أنت و%ld مشاركين آخرين</string>
 			<key>one</key>
-			<string>{actor0} removed you and %ld more participant</string>
+			<string>أزالك {actor0} أنت و%ld مشاركًا آخر</string>
+			<key>two</key>
+			<string>أزالك {actor0} أنت و%ld مشاركين آخرين</string>
+			<key>few</key>
+			<string>أزالك {actor0} أنت و%ld مشاركين آخرين</string>
+			<key>many</key>
+			<string>أزالك {actor0} أنت و%ld مشاركين آخرين</string>
 			<key>other</key>
-			<string>{actor0} removed you and %ld more participants</string>
+			<string>أزالك {actor0} أنت و%ld مشاركين آخرين</string>
 		</dict>
 	</dict>
 	<key>{actor0} removed {user0} and %ld more participants</key>
@@ -556,10 +732,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>أزال {actor0} {user0} و%ld مشاركين آخرين</string>
 			<key>one</key>
-			<string>{actor0} removed {user0} and %ld more participant</string>
+			<string>أزال {actor0} {user0} و%ld مشاركًا آخر</string>
+			<key>two</key>
+			<string>أزال {actor0} {user0} و%ld مشاركين آخرين</string>
+			<key>few</key>
+			<string>أزال {actor0} {user0} و%ld مشاركين آخرين</string>
+			<key>many</key>
+			<string>أزال {actor0} {user0} و%ld مشاركين آخرين</string>
 			<key>other</key>
-			<string>{actor0} removed {user0} and %ld more participants</string>
+			<string>أزال {actor0} {user0} و%ld مشاركين آخرين</string>
 		</dict>
 	</dict>
 	<key>You promoted {user0} and %ld more participants to moderators</key>
@@ -572,10 +756,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>لقد رقّيت {user0} و%ld مشاركين آخرين إلى مشرفين</string>
 			<key>one</key>
-			<string>You promoted {user0} and %ld more participant to moderators</string>
+			<string>لقد رقّيت {user0} و%ld مشاركًا آخر إلى مشرفين</string>
+			<key>two</key>
+			<string>لقد رقّيت {user0} و%ld مشاركين آخرين إلى مشرفين</string>
+			<key>few</key>
+			<string>لقد رقّيت {user0} و%ld مشاركين آخرين إلى مشرفين</string>
+			<key>many</key>
+			<string>لقد رقّيت {user0} و%ld مشاركين آخرين إلى مشرفين</string>
 			<key>other</key>
-			<string>You promoted {user0} and %ld more participants to moderators</string>
+			<string>لقد رقّيت {user0} و%ld مشاركين آخرين إلى مشرفين</string>
 		</dict>
 	</dict>
 	<key>An administrator promoted you and %ld more participants to moderators</key>
@@ -588,10 +780,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>رقّاك أحد المسؤولين أنت و%ld مشاركين آخرين إلى مشرفين</string>
 			<key>one</key>
-			<string>An administrator promoted you and %ld more participant to moderators</string>
+			<string>رقّاك أحد المسؤولين أنت و%ld مشاركًا آخر إلى مشرفين</string>
+			<key>two</key>
+			<string>رقّاك أحد المسؤولين أنت و%ld مشاركين آخرين إلى مشرفين</string>
+			<key>few</key>
+			<string>رقّاك أحد المسؤولين أنت و%ld مشاركين آخرين إلى مشرفين</string>
+			<key>many</key>
+			<string>رقّاك أحد المسؤولين أنت و%ld مشاركين آخرين إلى مشرفين</string>
 			<key>other</key>
-			<string>An administrator promoted you and %ld more participants to moderators</string>
+			<string>رقّاك أحد المسؤولين أنت و%ld مشاركين آخرين إلى مشرفين</string>
 		</dict>
 	</dict>
 	<key>An administrator promoted {user0} and %ld more participants to moderators</key>
@@ -604,10 +804,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>رقّى أحد المسؤولين {user0} و%ld مشاركين آخرين إلى مشرفين</string>
 			<key>one</key>
-			<string>An administrator promoted {user0} and %ld more participant to moderators</string>
+			<string>رقّى أحد المسؤولين {user0} و%ld مشاركًا آخر إلى مشرفين</string>
+			<key>two</key>
+			<string>رقّى أحد المسؤولين {user0} و%ld مشاركين آخرين إلى مشرفين</string>
+			<key>few</key>
+			<string>رقّى أحد المسؤولين {user0} و%ld مشاركين آخرين إلى مشرفين</string>
+			<key>many</key>
+			<string>رقّى أحد المسؤولين {user0} و%ld مشاركين آخرين إلى مشرفين</string>
 			<key>other</key>
-			<string>An administrator promoted {user0} and %ld more participants to moderators</string>
+			<string>رقّى أحد المسؤولين {user0} و%ld مشاركين آخرين إلى مشرفين</string>
 		</dict>
 	</dict>
 	<key>{actor0} promoted you and %ld more participants to moderators</key>
@@ -620,10 +828,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>رقّاك {actor0} أنت و%ld مشاركين آخرين إلى مشرفين</string>
 			<key>one</key>
-			<string>{actor0} promoted you and %ld more participant to moderators</string>
+			<string>رقّاك {actor0} أنت و%ld مشاركًا آخر إلى مشرفين</string>
+			<key>two</key>
+			<string>رقّاك {actor0} أنت و%ld مشاركين آخرين إلى مشرفين</string>
+			<key>few</key>
+			<string>رقّاك {actor0} أنت و%ld مشاركين آخرين إلى مشرفين</string>
+			<key>many</key>
+			<string>رقّاك {actor0} أنت و%ld مشاركين آخرين إلى مشرفين</string>
 			<key>other</key>
-			<string>{actor0} promoted you and %ld more participants to moderators</string>
+			<string>رقّاك {actor0} أنت و%ld مشاركين آخرين إلى مشرفين</string>
 		</dict>
 	</dict>
 	<key>{actor0} promoted {user0} and %ld more participants to moderators</key>
@@ -636,10 +852,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>رقّى {actor0} {user0} و%ld مشاركين آخرين إلى مشرفين</string>
 			<key>one</key>
-			<string>{actor0} promoted {user0} and %ld more participant to moderators</string>
+			<string>رقّى {actor0} {user0} و%ld مشاركًا آخر إلى مشرفين</string>
+			<key>two</key>
+			<string>رقّى {actor0} {user0} و%ld مشاركين آخرين إلى مشرفين</string>
+			<key>few</key>
+			<string>رقّى {actor0} {user0} و%ld مشاركين آخرين إلى مشرفين</string>
+			<key>many</key>
+			<string>رقّى {actor0} {user0} و%ld مشاركين آخرين إلى مشرفين</string>
 			<key>other</key>
-			<string>{actor0} promoted {user0} and %ld more participants to moderators</string>
+			<string>رقّى {actor0} {user0} و%ld مشاركين آخرين إلى مشرفين</string>
 		</dict>
 	</dict>
 	<key>You demoted {user0} and %ld more participants from moderators</key>
@@ -652,10 +876,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>لقد خفّضت {user0} و%ld مشاركين آخرين من رتبة المشرفين</string>
 			<key>one</key>
-			<string>You demoted {user0} and %ld more participant from moderators</string>
+			<string>لقد خفّضت {user0} و%ld مشاركًا آخر من رتبة المشرفين</string>
+			<key>two</key>
+			<string>لقد خفّضت {user0} و%ld مشاركين آخرين من رتبة المشرفين</string>
+			<key>few</key>
+			<string>لقد خفّضت {user0} و%ld مشاركين آخرين من رتبة المشرفين</string>
+			<key>many</key>
+			<string>لقد خفّضت {user0} و%ld مشاركين آخرين من رتبة المشرفين</string>
 			<key>other</key>
-			<string>You demoted {user0} and %ld more participants from moderators</string>
+			<string>لقد خفّضت {user0} و%ld مشاركين آخرين من رتبة المشرفين</string>
 		</dict>
 	</dict>
 	<key>An administrator demoted you and %ld more participants from moderators</key>
@@ -668,10 +900,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>خفّضك أحد المسؤولين أنت و%ld مشاركين آخرين من رتبة المشرفين</string>
 			<key>one</key>
-			<string>An administrator demoted you and %ld more participant from moderators</string>
+			<string>خفّضك أحد المسؤولين أنت و%ld مشاركًا آخر من رتبة المشرفين</string>
+			<key>two</key>
+			<string>خفّضك أحد المسؤولين أنت و%ld مشاركين آخرين من رتبة المشرفين</string>
+			<key>few</key>
+			<string>خفّضك أحد المسؤولين أنت و%ld مشاركين آخرين من رتبة المشرفين</string>
+			<key>many</key>
+			<string>خفّضك أحد المسؤولين أنت و%ld مشاركين آخرين من رتبة المشرفين</string>
 			<key>other</key>
-			<string>An administrator demoted you and %ld more participants from moderators</string>
+			<string>خفّضك أحد المسؤولين أنت و%ld مشاركين آخرين من رتبة المشرفين</string>
 		</dict>
 	</dict>
 	<key>An administrator demoted {user0} and %ld more participants from moderators</key>
@@ -684,10 +924,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>خفّض أحد المسؤولين {user0} و%ld مشاركين آخرين من رتبة المشرفين</string>
 			<key>one</key>
-			<string>An administrator demoted {user0} and %ld more participant from moderators</string>
+			<string>خفّض أحد المسؤولين {user0} و%ld مشاركًا آخر من رتبة المشرفين</string>
+			<key>two</key>
+			<string>خفّض أحد المسؤولين {user0} و%ld مشاركين آخرين من رتبة المشرفين</string>
+			<key>few</key>
+			<string>خفّض أحد المسؤولين {user0} و%ld مشاركين آخرين من رتبة المشرفين</string>
+			<key>many</key>
+			<string>خفّض أحد المسؤولين {user0} و%ld مشاركين آخرين من رتبة المشرفين</string>
 			<key>other</key>
-			<string>An administrator demoted {user0} and %ld more participants from moderators</string>
+			<string>خفّض أحد المسؤولين {user0} و%ld مشاركين آخرين من رتبة المشرفين</string>
 		</dict>
 	</dict>
 	<key>{actor0} demoted you and %ld more participants from moderators</key>
@@ -700,10 +948,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>خفّضك {actor0} أنت و%ld مشاركين آخرين من رتبة المشرفين</string>
 			<key>one</key>
-			<string>{actor0} demoted you and %ld more participant from moderators</string>
+			<string>خفّضك {actor0} أنت و%ld مشاركًا آخر من رتبة المشرفين</string>
+			<key>two</key>
+			<string>خفّضك {actor0} أنت و%ld مشاركين آخرين من رتبة المشرفين</string>
+			<key>few</key>
+			<string>خفّضك {actor0} أنت و%ld مشاركين آخرين من رتبة المشرفين</string>
+			<key>many</key>
+			<string>خفّضك {actor0} أنت و%ld مشاركين آخرين من رتبة المشرفين</string>
 			<key>other</key>
-			<string>{actor0} demoted you and %ld more participants from moderators</string>
+			<string>خفّضك {actor0} أنت و%ld مشاركين آخرين من رتبة المشرفين</string>
 		</dict>
 	</dict>
 	<key>{actor0} demoted {user0} and %ld more participants from moderators</key>
@@ -716,10 +972,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>خفّض {actor0} {user0} و%ld مشاركين آخرين من رتبة المشرفين</string>
 			<key>one</key>
-			<string>{actor0} demoted {user0} and %ld more participant from moderators</string>
+			<string>خفّض {actor0} {user0} و%ld مشاركًا آخر من رتبة المشرفين</string>
+			<key>two</key>
+			<string>خفّض {actor0} {user0} و%ld مشاركين آخرين من رتبة المشرفين</string>
+			<key>few</key>
+			<string>خفّض {actor0} {user0} و%ld مشاركين آخرين من رتبة المشرفين</string>
+			<key>many</key>
+			<string>خفّض {actor0} {user0} و%ld مشاركين آخرين من رتبة المشرفين</string>
 			<key>other</key>
-			<string>{actor0} demoted {user0} and %ld more participants from moderators</string>
+			<string>خفّض {actor0} {user0} و%ld مشاركين آخرين من رتبة المشرفين</string>
 		</dict>
 	</dict>
 	<key>You and %ld more participants joined the call</key>
@@ -732,10 +996,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>انضممت أنت و%ld مشاركين آخرين إلى المكالمة</string>
 			<key>one</key>
-			<string>You and %ld more participant joined the call</string>
+			<string>انضممت أنت و%ld مشارك آخر إلى المكالمة</string>
+			<key>two</key>
+			<string>انضممت أنت و%ld مشاركين آخرين إلى المكالمة</string>
+			<key>few</key>
+			<string>انضممت أنت و%ld مشاركين آخرين إلى المكالمة</string>
+			<key>many</key>
+			<string>انضممت أنت و%ld مشاركين آخرين إلى المكالمة</string>
 			<key>other</key>
-			<string>You and %ld more participants joined the call</string>
+			<string>انضممت أنت و%ld مشاركين آخرين إلى المكالمة</string>
 		</dict>
 	</dict>
 	<key>{actor0} and %ld more participants joined the call</key>
@@ -748,10 +1020,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>انضم {actor0} و%ld مشاركين آخرين إلى المكالمة</string>
 			<key>one</key>
-			<string>{actor0} and %ld more participant joined the call</string>
+			<string>انضم {actor0} و%ld مشارك آخر إلى المكالمة</string>
+			<key>two</key>
+			<string>انضم {actor0} و%ld مشاركين آخرين إلى المكالمة</string>
+			<key>few</key>
+			<string>انضم {actor0} و%ld مشاركين آخرين إلى المكالمة</string>
+			<key>many</key>
+			<string>انضم {actor0} و%ld مشاركين آخرين إلى المكالمة</string>
 			<key>other</key>
-			<string>{actor0} and %ld more participants joined the call</string>
+			<string>انضم {actor0} و%ld مشاركين آخرين إلى المكالمة</string>
 		</dict>
 	</dict>
 	<key>You and %ld more participants left the call</key>
@@ -764,10 +1044,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>غادرت أنت و%ld مشاركين آخرين المكالمة</string>
 			<key>one</key>
-			<string>You and %ld more participant left the call</string>
+			<string>غادرت أنت و%ld مشارك آخر المكالمة</string>
+			<key>two</key>
+			<string>غادرت أنت و%ld مشاركين آخرين المكالمة</string>
+			<key>few</key>
+			<string>غادرت أنت و%ld مشاركين آخرين المكالمة</string>
+			<key>many</key>
+			<string>غادرت أنت و%ld مشاركين آخرين المكالمة</string>
 			<key>other</key>
-			<string>You and %ld more participants left the call</string>
+			<string>غادرت أنت و%ld مشاركين آخرين المكالمة</string>
 		</dict>
 	</dict>
 	<key>{actor0} and %ld more participants left the call</key>
@@ -780,10 +1068,18 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
+			<key>zero</key>
+			<string>غادر {actor0} و%ld مشاركين آخرين المكالمة</string>
 			<key>one</key>
-			<string>{actor0} and %ld more participant left the call</string>
+			<string>غادر {actor0} و%ld مشارك آخر المكالمة</string>
+			<key>two</key>
+			<string>غادر {actor0} و%ld مشاركين آخرين المكالمة</string>
+			<key>few</key>
+			<string>غادر {actor0} و%ld مشاركين آخرين المكالمة</string>
+			<key>many</key>
+			<string>غادر {actor0} و%ld مشاركين آخرين المكالمة</string>
 			<key>other</key>
-			<string>{actor0} and %ld more participants left the call</string>
+			<string>غادر {actor0} و%ld مشاركين آخرين المكالمة</string>
 		</dict>
 	</dict>
 </dict>
