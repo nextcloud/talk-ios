@@ -13,9 +13,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>%ld active bot</string>
+			<string>Bot aktibo %ld</string>
 			<key>other</key>
-			<string>%ld active bots</string>
+			<string>%ld bot aktibo</string>
 		</dict>
 	</dict>
 	<key>%d votes</key>
@@ -45,9 +45,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>%ld file failed to send</string>
+			<string>Ezin izan da fitxategi %ld bidali</string>
 			<key>other</key>
-			<string>%ld files failed to send</string>
+			<string>Ezin izan dira %ld fitxategi bidali</string>
 		</dict>
 	</dict>
 	<key>%ld participants</key>
@@ -77,9 +77,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>%ld participant in this call</string>
+			<string>Parte-hartzaile %ld dei honetan</string>
 			<key>other</key>
-			<string>%ld participants in this call</string>
+			<string>%ld parte-hartzaile dei honetan</string>
 		</dict>
 	</dict>
 	<key>%d minutes ago</key>
@@ -173,9 +173,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%d option</string>
+			<string>aukera %d</string>
 			<key>other</key>
-			<string>%d options</string>
+			<string>%d aukera</string>
 		</dict>
 	</dict>
 	<key>This conversation will be automatically deleted for everyone in %ld days of no activity.</key>
@@ -189,9 +189,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>This conversation will be automatically deleted for everyone in %ld day of no activity.</string>
+			<string>Elkarrizketa hau automatikoki ezabatuko da guztientzat, egun %ld jarduerarik gabe igarotakoan.</string>
 			<key>other</key>
-			<string>This conversation will be automatically deleted for everyone in %ld days of no activity.</string>
+			<string>Elkarrizketa hau automatikoki ezabatuko da guztientzat, %ld egun jarduerarik gabe igarotakoan.</string>
 		</dict>
 	</dict>
 	<key>%ld replies</key>
@@ -205,9 +205,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>%ld reply</string>
+			<string>erantzun %ld</string>
 			<key>other</key>
-			<string>%ld replies</string>
+			<string>%ld erantzun</string>
 		</dict>
 	</dict>
 	<key>Password needs to be at least %d characters long</key>
@@ -221,9 +221,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>Password needs to be at least %d character long</string>
+			<string>Pasahitzak gutxienez karaktere %d izan behar du</string>
 			<key>other</key>
-			<string>Password needs to be at least %d characters long</string>
+			<string>Pasahitzak gutxienez %d karaktere izan behar ditu</string>
 		</dict>
 	</dict>
 	<key>Uploading %ld elements</key>
@@ -237,9 +237,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>Uploading %ld element</string>
+			<string>Elementu %ld igotzen</string>
 			<key>other</key>
-			<string>Uploading %ld elements</string>
+			<string>%ld elementu igotzen</string>
 		</dict>
 	</dict>
 	<key>%ld conversations with unread messages</key>
@@ -253,9 +253,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>%ld conversation with unread messages</string>
+			<string>Elkarrizketa %ld irakurri gabeko mezuekin</string>
 			<key>other</key>
-			<string>%ld conversations with unread messages</string>
+			<string>%ld elkarrizketa irakurri gabeko mezuekin</string>
 		</dict>
 	</dict>
 	<key>%ld days</key>
@@ -269,9 +269,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>%ld day</string>
+			<string>egun %ld</string>
 			<key>other</key>
-			<string>%ld days</string>
+			<string>%ld egun</string>
 		</dict>
 	</dict>
 	<key>%ld hours</key>
@@ -285,9 +285,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>%ld hour</string>
+			<string>ordu %ld</string>
 			<key>other</key>
-			<string>%ld hours</string>
+			<string>%ld ordu</string>
 		</dict>
 	</dict>
 	<key>%ld minutes</key>
@@ -301,9 +301,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>%ld minute</string>
+			<string>minutu %ld</string>
 			<key>other</key>
-			<string>%ld minutes</string>
+			<string>%ld minutu</string>
 		</dict>
 	</dict>
 	<key>%1$@, %2$@, %3$@ and %4$ld others will receive invitations</key>
@@ -317,9 +317,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>%4$ld other will receive invitations</string>
+			<string>beste %4$ld(e)k gonbidapenak jasoko dituzte</string>
 			<key>other</key>
-			<string>%4$ld others will receive invitations</string>
+			<string>beste %4$ld(e)k gonbidapenak jasoko dituzte</string>
 		</dict>
 	</dict>
 	<key>%1$@, %2$@, %3$@ and %4$ld others are typing…</key>
@@ -333,9 +333,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>%4$ld other is typing…</string>
+			<string>beste %4$ld idazten ari dira…</string>
 			<key>other</key>
-			<string>%4$ld others are typing…</string>
+			<string>beste %4$ld idazten ari dira…</string>
 		</dict>
 	</dict>
 	<key>You added {user0} and %ld more participants</key>
@@ -349,9 +349,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>You added {user0} and %ld more participant</string>
+			<string>{user0} eta beste parte-hartzaile %ld gehitu dituzu</string>
 			<key>other</key>
-			<string>You added {user0} and %ld more participants</string>
+			<string>{user0} eta beste %ld parte-hartzaile gehitu dituzu</string>
 		</dict>
 	</dict>
 	<key>An administrator added you and %ld more participants</key>
@@ -365,9 +365,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>An administrator added you and %ld more participant</string>
+			<string>Administratzaile batek zu eta beste parte-hartzaile %ld gehitu zaituzte</string>
 			<key>other</key>
-			<string>An administrator added you and %ld more participants</string>
+			<string>Administratzaile batek zu eta beste %ld parte-hartzaile gehitu zaituzte</string>
 		</dict>
 	</dict>
 	<key>An administrator added {user0} and %ld more participants</key>
@@ -381,9 +381,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>An administrator added {user0} and %ld more participant</string>
+			<string>Administratzaile batek {user0} eta beste parte-hartzaile %ld gehitu ditu</string>
 			<key>other</key>
-			<string>An administrator added {user0} and %ld more participants</string>
+			<string>Administratzaile batek {user0} eta beste %ld parte-hartzaile gehitu ditu</string>
 		</dict>
 	</dict>
 	<key>{actor0} added you and %ld more participants</key>
@@ -397,9 +397,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>{actor0} added you and %ld more participant</string>
+			<string>{actor0} erabiltzaileak zu eta beste parte-hartzaile %ld gehitu zaituzte</string>
 			<key>other</key>
-			<string>{actor0} added you and %ld more participants</string>
+			<string>{actor0} erabiltzaileak zu eta beste %ld parte-hartzaile gehitu zaituzte</string>
 		</dict>
 	</dict>
 	<key>{actor0} added {user0} and %ld more participants</key>
@@ -413,9 +413,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>{actor0} added {user0} and %ld more participant</string>
+			<string>{actor0} erabiltzaileak {user0} eta beste parte-hartzaile %ld gehitu ditu</string>
 			<key>other</key>
-			<string>{actor0} added {user0} and %ld more participants</string>
+			<string>{actor0} erabiltzaileak {user0} eta beste %ld parte-hartzaile gehitu ditu</string>
 		</dict>
 	</dict>
 	<key>You removed {user0} and %ld more participants</key>
@@ -429,9 +429,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>You removed {user0} and %ld more participant</string>
+			<string>{user0} eta beste parte-hartzaile %ld kendu dituzu</string>
 			<key>other</key>
-			<string>You removed {user0} and %ld more participants</string>
+			<string>{user0} eta beste %ld parte-hartzaile kendu dituzu</string>
 		</dict>
 	</dict>
 	<key>An administrator removed you and %ld more participants</key>
@@ -445,9 +445,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>An administrator removed you and %ld more participant</string>
+			<string>Administratzaile batek zu eta beste parte-hartzaile %ld kendu zaituzte</string>
 			<key>other</key>
-			<string>An administrator removed you and %ld more participants</string>
+			<string>Administratzaile batek zu eta beste %ld parte-hartzaile kendu zaituzte</string>
 		</dict>
 	</dict>
 	<key>An administrator removed {user0} and %ld more participants</key>
@@ -461,9 +461,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>An administrator removed {user0} and %ld more participant</string>
+			<string>Administratzaile batek {user0} eta beste parte-hartzaile %ld kendu ditu</string>
 			<key>other</key>
-			<string>An administrator removed {user0} and %ld more participants</string>
+			<string>Administratzaile batek {user0} eta beste %ld parte-hartzaile kendu ditu</string>
 		</dict>
 	</dict>
 	<key>{actor0} removed you and %ld more participants</key>
@@ -477,9 +477,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>{actor0} removed you and %ld more participant</string>
+			<string>{actor0} erabiltzaileak zu eta beste parte-hartzaile %ld kendu zaituzte</string>
 			<key>other</key>
-			<string>{actor0} removed you and %ld more participants</string>
+			<string>{actor0} erabiltzaileak zu eta beste %ld parte-hartzaile kendu zaituzte</string>
 		</dict>
 	</dict>
 	<key>{actor0} removed {user0} and %ld more participants</key>
@@ -493,9 +493,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>{actor0} removed {user0} and %ld more participant</string>
+			<string>{actor0} erabiltzaileak {user0} eta beste parte-hartzaile %ld kendu ditu</string>
 			<key>other</key>
-			<string>{actor0} removed {user0} and %ld more participants</string>
+			<string>{actor0} erabiltzaileak {user0} eta beste %ld parte-hartzaile kendu ditu</string>
 		</dict>
 	</dict>
 	<key>You promoted {user0} and %ld more participants to moderators</key>
@@ -509,9 +509,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>You promoted {user0} and %ld more participant to moderators</string>
+			<string>{user0} eta beste parte-hartzaile %ld moderatzaile izendatu dituzu</string>
 			<key>other</key>
-			<string>You promoted {user0} and %ld more participants to moderators</string>
+			<string>{user0} eta beste %ld parte-hartzaile moderatzaile izendatu dituzu</string>
 		</dict>
 	</dict>
 	<key>An administrator promoted you and %ld more participants to moderators</key>
@@ -525,9 +525,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>An administrator promoted you and %ld more participant to moderators</string>
+			<string>Administratzaile batek zu eta beste parte-hartzaile %ld moderatzaile izendatu zaituzte</string>
 			<key>other</key>
-			<string>An administrator promoted you and %ld more participants to moderators</string>
+			<string>Administratzaile batek zu eta beste %ld parte-hartzaile moderatzaile izendatu zaituzte</string>
 		</dict>
 	</dict>
 	<key>An administrator promoted {user0} and %ld more participants to moderators</key>
@@ -541,9 +541,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>An administrator promoted {user0} and %ld more participant to moderators</string>
+			<string>Administratzaile batek {user0} eta beste parte-hartzaile %ld moderatzaile izendatu ditu</string>
 			<key>other</key>
-			<string>An administrator promoted {user0} and %ld more participants to moderators</string>
+			<string>Administratzaile batek {user0} eta beste %ld parte-hartzaile moderatzaile izendatu ditu</string>
 		</dict>
 	</dict>
 	<key>{actor0} promoted you and %ld more participants to moderators</key>
@@ -557,9 +557,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>{actor0} promoted you and %ld more participant to moderators</string>
+			<string>{actor0} erabiltzaileak zu eta beste parte-hartzaile %ld moderatzaile izendatu zaituzte</string>
 			<key>other</key>
-			<string>{actor0} promoted you and %ld more participants to moderators</string>
+			<string>{actor0} erabiltzaileak zu eta beste %ld parte-hartzaile moderatzaile izendatu zaituzte</string>
 		</dict>
 	</dict>
 	<key>{actor0} promoted {user0} and %ld more participants to moderators</key>
@@ -573,9 +573,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>{actor0} promoted {user0} and %ld more participant to moderators</string>
+			<string>{actor0} erabiltzaileak {user0} eta beste parte-hartzaile %ld moderatzaile izendatu ditu</string>
 			<key>other</key>
-			<string>{actor0} promoted {user0} and %ld more participants to moderators</string>
+			<string>{actor0} erabiltzaileak {user0} eta beste %ld parte-hartzaile moderatzaile izendatu ditu</string>
 		</dict>
 	</dict>
 	<key>You demoted {user0} and %ld more participants from moderators</key>
@@ -589,9 +589,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>You demoted {user0} and %ld more participant from moderators</string>
+			<string>{user0}(r)i eta beste parte-hartzaile %ld(r)i moderatzaile-rola kendu diezu</string>
 			<key>other</key>
-			<string>You demoted {user0} and %ld more participants from moderators</string>
+			<string>{user0}(r)i eta beste %ld parte-hartzaile(r)i moderatzaile-rola kendu diezu</string>
 		</dict>
 	</dict>
 	<key>An administrator demoted you and %ld more participants from moderators</key>
@@ -605,9 +605,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>An administrator demoted you and %ld more participant from moderators</string>
+			<string>Administratzaile batek zuri eta beste parte-hartzaile %ld(r)i moderatzaile-rola kendu dizue</string>
 			<key>other</key>
-			<string>An administrator demoted you and %ld more participants from moderators</string>
+			<string>Administratzaile batek zuri eta beste %ld parte-hartzaile(r)i moderatzaile-rola kendu dizue</string>
 		</dict>
 	</dict>
 	<key>An administrator demoted {user0} and %ld more participants from moderators</key>
@@ -621,9 +621,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>An administrator demoted {user0} and %ld more participant from moderators</string>
+			<string>Administratzaile batek {user0}(r)i eta beste parte-hartzaile %ld(r)i moderatzaile-rola kendu die</string>
 			<key>other</key>
-			<string>An administrator demoted {user0} and %ld more participants from moderators</string>
+			<string>Administratzaile batek {user0}(r)i eta beste %ld parte-hartzaile(r)i moderatzaile-rola kendu die</string>
 		</dict>
 	</dict>
 	<key>{actor0} demoted you and %ld more participants from moderators</key>
@@ -637,9 +637,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>{actor0} demoted you and %ld more participant from moderators</string>
+			<string>{actor0} erabiltzaileak zuri eta beste parte-hartzaile %ld(r)i moderatzaile-rola kendu dizue</string>
 			<key>other</key>
-			<string>{actor0} demoted you and %ld more participants from moderators</string>
+			<string>{actor0} erabiltzaileak zuri eta beste %ld parte-hartzaile(r)i moderatzaile-rola kendu dizue</string>
 		</dict>
 	</dict>
 	<key>{actor0} demoted {user0} and %ld more participants from moderators</key>
@@ -653,9 +653,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>{actor0} demoted {user0} and %ld more participant from moderators</string>
+			<string>{actor0} erabiltzaileak {user0}(r)i eta beste parte-hartzaile %ld(r)i moderatzaile-rola kendu die</string>
 			<key>other</key>
-			<string>{actor0} demoted {user0} and %ld more participants from moderators</string>
+			<string>{actor0} erabiltzaileak {user0}(r)i eta beste %ld parte-hartzaile(r)i moderatzaile-rola kendu die</string>
 		</dict>
 	</dict>
 	<key>You and %ld more participants joined the call</key>
@@ -669,9 +669,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>You and %ld more participant joined the call</string>
+			<string>Zu eta beste parte-hartzaile %ld deira batu zarete</string>
 			<key>other</key>
-			<string>You and %ld more participants joined the call</string>
+			<string>Zu eta beste %ld parte-hartzaile deira batu zarete</string>
 		</dict>
 	</dict>
 	<key>{actor0} and %ld more participants joined the call</key>
@@ -685,9 +685,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>{actor0} and %ld more participant joined the call</string>
+			<string>{actor0} eta beste parte-hartzaile %ld deira batu dira</string>
 			<key>other</key>
-			<string>{actor0} and %ld more participants joined the call</string>
+			<string>{actor0} eta beste %ld parte-hartzaile deira batu dira</string>
 		</dict>
 	</dict>
 	<key>You and %ld more participants left the call</key>
@@ -701,9 +701,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>You and %ld more participant left the call</string>
+			<string>Zu eta beste parte-hartzaile %ld deitik irten zarete</string>
 			<key>other</key>
-			<string>You and %ld more participants left the call</string>
+			<string>Zu eta beste %ld parte-hartzaile deitik irten zarete</string>
 		</dict>
 	</dict>
 	<key>{actor0} and %ld more participants left the call</key>
@@ -717,9 +717,9 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
 			<key>one</key>
-			<string>{actor0} and %ld more participant left the call</string>
+			<string>{actor0} eta beste parte-hartzaile %ld deitik irten dira</string>
 			<key>other</key>
-			<string>{actor0} and %ld more participants left the call</string>
+			<string>{actor0} eta beste %ld parte-hartzaile deitik irten dira</string>
 		</dict>
 	</dict>
 </dict>
