@@ -113,7 +113,8 @@ import SwiftyAttributes
         serverCanEditMessage = serverCanEditMessage && self.messageType == kMessageTypeComment && !self.isObjectShare
 
         let sameUser = self.isMessage(from: account.userId)
-        let moderatorUser = !room.isOneToOne && (room.participantType == .owner || room.participantType == .moderator)
+        let moderatorsCanEdit = NCDatabaseManager.sharedInstance().roomTalkCapabilities(for: room)?.moderatorsEditMessages ?? true
+        let moderatorUser = moderatorsCanEdit && !room.isOneToOne && (room.participantType == .owner || room.participantType == .moderator)
         let botInOneToOne = room.type == .oneToOne && self.actorType == AttendeeType.bots.rawValue && self.actorId.starts(with: NCAttendeeBotPrefix)
 
         let userCanEditMessage = sameUser || moderatorUser || botInOneToOne

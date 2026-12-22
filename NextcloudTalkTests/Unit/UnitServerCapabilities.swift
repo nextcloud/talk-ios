@@ -120,6 +120,7 @@ final class UnitServerCapabilities: TestBaseRealm {
         XCTAssertFalse(capabilities.typingPrivacy)
         XCTAssertEqual(capabilities.chatMaxLength, 32000)
         XCTAssertEqual(capabilities.summaryThreshold, 100)
+        XCTAssertFalse(capabilities.moderatorsEditMessages)
         XCTAssertFalse(capabilities.hasTranslationProviders)
         // No "translations" key in this response, so nothing is stored
         XCTAssertTrue(capabilities.translations.isEmpty)
@@ -200,6 +201,7 @@ final class UnitServerCapabilities: TestBaseRealm {
         XCTAssertTrue(capabilities.callEnabled)
         XCTAssertTrue(capabilities.canCreate)
         XCTAssertTrue(capabilities.typingPrivacy)
+        XCTAssertTrue(capabilities.moderatorsEditMessages)
         XCTAssertEqual(capabilities.descriptionLength, 500)
         XCTAssertEqual(capabilities.roomsSortOrder, NCRoomSortOrder.unsupported.rawValue)
         XCTAssertEqual(capabilities.roomsGroupMode, NCRoomGroupMode.unsupported.rawValue)
@@ -872,6 +874,7 @@ final class UnitServerCapabilities: TestBaseRealm {
                   "has-translation-task-providers": false,
                   "typing-privacy": 0,
                   "summary-threshold": 100,
+                  "moderators-edit-messages": false,
                   "style": "split",
                   "matterbridge-enabled": false
                 },
