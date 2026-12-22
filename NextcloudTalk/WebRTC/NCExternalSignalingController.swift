@@ -427,7 +427,7 @@ public enum NCExternalSignalingSendMessageStatus {
         if let currentRoom, sessionChanged {
             self.delegate?.externalSignalingControllerWillRejoinCall(self)
 
-            NCRoomsManager.shared.rejoinRoomForCall(currentRoom, forAccount: self.account) { _, _, _, _, _ in
+            NCRoomsManager.shared.rejoinRoom(currentRoom, forAccount: self.account) { _, _, _, _, _ in
                 self.delegate?.externalSignalingControllerShouldRejoinCall(self)
             }
         }
