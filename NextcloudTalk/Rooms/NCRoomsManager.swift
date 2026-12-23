@@ -1174,7 +1174,7 @@ class NCRoomsManager: NSObject, CallViewControllerDelegate {
         }
     }
 
-    public func rejoinRoomForCall(_ token: String, forAccount account: TalkAccount, completionBlock: @escaping (_ sessionId: String?, _ room: NCRoom?, _ error: Error?, _ statusCode: Int, _ statusReason: String?) -> Void) {
+    public func rejoinRoom(_ token: String, forAccount account: TalkAccount, completionBlock: @escaping (_ sessionId: String?, _ room: NCRoom?, _ error: Error?, _ statusCode: Int, _ statusReason: String?) -> Void) {
         NCLog.log("Rejoining room \(token)")
 
         guard let roomController = self.activeRooms[token] else { return }
@@ -1183,7 +1183,6 @@ class NCRoomsManager: NSObject, CallViewControllerDelegate {
         self.joinRoomTask = NCAPIController.sharedInstance().joinRoom(token, forAccount: account, completionBlock: { sessionId, room, error, statusCode, statusReason in
             if error == nil, let sessionId {
                 roomController.userSessionId = sessionId
-                roomController.inCall = true
 
                 self.getExternalSignalingHelper(for: account, forRoom: token) { extSignalingController, signalingSettings, error in
                     guard error == nil else {
