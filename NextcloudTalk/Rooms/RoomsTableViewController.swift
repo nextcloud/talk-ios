@@ -56,6 +56,7 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
     private var conversationTags: [NCConversationTag] = []
     private var activeTagFilterId: String?
     private var tagsFilterView: RoomTagsFilterView?
+    private var macSearchHeaderView: RoomsMacSearchHeaderView?
 
     private var contextMenuActionBlock: (() -> Void)?
 
@@ -99,6 +100,11 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
         searchController.searchBar.sizeToFit()
 
         setupNavigationBar()
+
+        if NCUtils.isiOSAppOnMac() {
+            macSearchHeaderView = RoomsMacSearchHeaderView(searchBar: searchController.searchBar)
+            updateMacSearchHeader(withTagsFilterView: nil)
+        }
 
         // We want ourselves to be the delegate for the result table so didSelectRowAtIndexPath is called for both tables.
         resultTableViewController.tableView.delegate = self
@@ -210,7 +216,10 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
         configureRightBarButtonItems()
         createRefreshControl()
 
-        self.navigationItem.searchController = searchController
+        // On macOS the search bar is shown in the table header, see RoomsMacSearchHeaderView
+        if !NCUtils.isiOSAppOnMac() {
+            self.navigationItem.searchController = searchController
+        }
 
         if #available(iOS 26.0, *) {
             self.tableView.backgroundColor = .clear
@@ -629,7 +638,7 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
                     accountImage = image
                 }
 
-                let switchAccountAction = UIAction(title: accountName, image: accountImage, identifier: nil) { _ in
+                let switchAccountAction = UIAction(title: accountName, image: menuImage(from: accountImage), identifier: nil) { _ in
                     NCSettingsController.sharedInstance().setActiveAccountWithAccountId(account.accountId)
                 }
 
@@ -648,7 +657,7 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
                 if let image = accountImage {
                     accountImage = NCUtils.roundedImage(fromImage: image, traitCollection: self.traitCollection)
                 }
-                let activeAccountAction = UIAction(title: activeAccount.userDisplayName, image: accountImage, identifier: nil) { _ in }
+                let activeAccountAction = UIAction(title: activeAccount.userDisplayName, image: menuImage(from: accountImage), identifier: nil) { _ in }
                 activeAccountAction.subtitle = activeAccount.server.replacingOccurrences(of: "https://", with: "")
                 activeAccountAction.state = .on
                 inactiveAccounts.insert(activeAccountAction, at: 0)
@@ -666,6 +675,12 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
         }
 
         return inactiveAccountMenuDeferred
+    }
+
+    private func menuImage(from image: UIImage?) -> UIImage? {
+        guard NCUtils.isiOSAppOnMac() else { return image }
+        // On macOS, menu images are shown at their full size instead of being scaled down to fit the menu
+        return NCUtils.renderAspectImage(image: image, ofSize: CGSize(width: 24, height: 24), centerImage: true)
     }
 
     private func updateAccountPickerMenu() {
@@ -876,7 +891,12 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
 
         // Only show the filter view when there is anything beyond the "All" chip
         guard chips.count > 1 else {
-            self.tableView.tableHeaderView = nil
+            if NCUtils.isiOSAppOnMac() {
+                updateMacSearchHeader(withTagsFilterView: nil)
+            } else {
+                self.tableView.tableHeaderView = nil
+            }
+
             return
         }
 
@@ -897,12 +917,30 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
 
         tagsFilterView.update(chips: chips, selectedChipId: selectedChipId())
 
+        if NCUtils.isiOSAppOnMac() {
+            updateMacSearchHeader(withTagsFilterView: tagsFilterView)
+            return
+        }
+
         if self.tableView.tableHeaderView != tagsFilterView || tagsFilterView.frame.height != RoomTagsFilterView.viewHeight {
             tagsFilterView.frame = CGRect(x: 0, y: 0, width: self.tableView.bounds.width, height: RoomTagsFilterView.viewHeight)
             tagsFilterView.autoresizingMask = [.flexibleWidth]
 
             // Reassign the header view, so the table view picks up the new height (e.g. after dynamic type changes)
             self.tableView.tableHeaderView = tagsFilterView
+        }
+    }
+
+    private func updateMacSearchHeader(withTagsFilterView tagsFilterView: RoomTagsFilterView?) {
+        guard let macSearchHeaderView else { return }
+
+        macSearchHeaderView.tagsFilterView = tagsFilterView
+
+        if self.tableView.tableHeaderView != macSearchHeaderView || macSearchHeaderView.frame.height != macSearchHeaderView.preferredHeight {
+            macSearchHeaderView.frame = CGRect(x: 0, y: 0, width: self.tableView.bounds.width, height: macSearchHeaderView.preferredHeight)
+
+            // Reassign the header view, so the table view picks up the new height
+            self.tableView.tableHeaderView = macSearchHeaderView
         }
     }
 
