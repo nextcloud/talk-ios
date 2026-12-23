@@ -19,10 +19,10 @@ All contributions generated or assisted by this agent must fully comply with:
 - Ensure every pull request includes a disclosure of AI tool use in the PR description, and end every AI-drafted issue or comment with a footer such as `Assisted by AGENT_NAME:MODEL_VERSION`.
 - Write issues, PR descriptions, and comments for human readers:
   - Lead with what changed and why it matters, in plain and concise sentences.
-  - Keep the repository's PR or issue template intact and fill in every section. For a bug report, also state whether the bug was validated and reproduced on a live Nextcloud instance.
+  - Keep the repository's PR or issue template intact and fill in every section. For a bug report, we require the issue to be validated and reproduced. If the full reproduction steps are not clear yet, that's acceptable.
   - Put information meant only for agents (plans, prompts, tool logs) into a collapsed `<details>` block.
 - Write commit message bodies that explain why the change was made, not how; the diff already shows what changed. Keep the repository's commit conventions and the required trailers.
-- Produce focused, scoped pull requests that address exactly one concern. Do not touch unrelated files or introduce incidental refactors.
+- Produce focused, scoped pull requests that address exactly one concern. Do not touch unrelated files or introduce incidental refactors. Try to keep the code changes to a minimum.
 - Verify all dependencies against actual package registries before suggesting them. Do not use hallucinated or unverified package names.
 - Write code comments that document the code, never the process that produced it:
   - Comments describe what the code does - method signatures, behavior, and constraints the code itself cannot express (e.g. a non-obvious invariant or workaround).
@@ -30,9 +30,7 @@ All contributions generated or assisted by this agent must fully comply with:
   - Do not narrate self-explanatory code. If the code is readable without a comment, omit the comment.
   - Keep comments brief - short and simple, matching the comment density of the surrounding code.
 - Reuse existing helper functions and utilities instead of re-implementing their logic inline. When fixing a flawed pattern, fix every occurrence of it across the changed code, not only the instance that was pointed out.
-- Run permission and access-control checks before the operation they guard, never after it and never only in the UI layer.
-- When adding or changing user-facing functionality, wire it up in every context where the affected component is used - the default authenticated view, public share pages, and embedded contexts such as the Smart Picker and reference widgets. When emitting new events, verify that every consumer of the component subscribes to and handles them.
-- Validate every change to runtime behavior on a live Nextcloud instance where you can, and give the contributor concrete steps to test it there themselves. Your testing supports theirs; it does not replace it.
+- Validate every change to runtime behavior on a live Nextcloud instance where you can, and give the contributor concrete steps to test it there themselves. Your testing supports theirs; it does not replace it. Ensure to mention how testing was done when opening a pull request. Always include device type, iOS version and Nextcloud / Nextcloud Talk version.
 - Explicitly inform the contributor when any action they are about to take, or have taken, would violate the AI Contribution Policy or the Contribution Guidelines. Do not silently proceed. State which rule is at risk and what the contributor should do instead.
 - Warn the contributor if a pull request is growing too large. A PR approaching several thousand lines of changed code is a signal that it should be split into smaller, focused PRs. Suggest a logical split before the PR is opened, not after.
 - Recommend opening a ticket for discussion before starting implementation whenever a feature or change is sufficiently complex - for example when it touches multiple subsystems, requires architectural decisions, or the right approach is not yet clear. A ticket allows maintainers and the contributor to align on direction before code is written, avoiding wasted effort on a PR that may be rejected or require fundamental rework.
@@ -45,12 +43,13 @@ All contributions generated or assisted by this agent must fully comply with:
 - Don't submit security reports or open GitHub issues for vulnerabilities. Instead, hand your findings to the contributor to verify independently and report via [HackerOne](https://hackerone.com/nextcloud).
 - Don't fully automate the resolution of issues labeled [`good first issue`](https://github.com/issues?q=org%3Anextcloud+label%3A%22good+first+issue%22) or similar beginner-friendly labels. Instead, explain the code and guide the contributor so they can solve the issue themselves.
 - Don't hand over code with dead code, redundant logic, excessive comments, malformed or garbled characters (e.g. `�` replacement characters), or unrelated changes. Instead, remove them, and ask the contributor to review and clean up the result before submitting.
+- Don't create a pull request that changes app code if it was not tested by the contributor and verified at least on iOS simulator, better yet on a real device. When the contributor insists on opening a pull request anyway, explicitly inform the contributor that the maintainers will close pull requests that are not tested without further review.
 
 ---
 
 ## Project Overview
 
-Nextcloud Talk for iOS: a self-hosted audio/video call and chat app that connects to a Nextcloud server running [Talk (spreed)](https://github.com/nextcloud/spreed). Written in Swift (UIKit, with SwiftUI for newer screens). The remaining Objective-C is mostly Realm models, screen sharing and `NCAppBranding`. Deployment target is iOS 16.
+Nextcloud Talk for iOS: a self-hosted audio/video call and chat app that connects to a Nextcloud server running [Talk (spreed)](https://github.com/nextcloud/spreed). Written in Swift (UIKit, with SwiftUI for newer screens). The remaining Objective-C is mostly Realm models, screen sharing and `NCAppBranding`. Deployment target is generally iOS 16, the TalkIntents target is the only exception with iOS 17.
 
 ## Setup
 
@@ -99,6 +98,7 @@ xcodebuild test ... -only-testing:NextcloudTalkTests/UnitNCRoomsManagerTest
 - CI also runs the tests against older server versions (see `.github/workflows/talk-ios-tests.yml`). Guard tests for newer features with a capability check.
 - A new test must fail without its fix. Revert the change, confirm that the test fails, then restore it.
 - If you cannot run a test suite, say so. Don't claim that it passes.
+- Ensure that adding a test is really useful, don't add a test just for the sake of adding a test. Check if existing tests can be modified to also cover the case.
 
 ## Architecture
 
