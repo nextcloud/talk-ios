@@ -6,10 +6,10 @@
 
 # This script starts a nextcloud test instance
 
-echo "Creating nextcloud instance for branch $TEST_BRANCH..."
+echo "Creating nextcloud instance for branch $SERVER_BRANCH..."
 
 docker run --rm -d \
     --name $CONTAINER_NAME \
-    -e SERVER_BRANCH=$TEST_BRANCH \
+    -e SERVER_BRANCH=$SERVER_BRANCH \
     -p $SERVER_PORT:80 \
-    ghcr.io/juliusknorr/nextcloud-dev-php82:latest
+    ghcr.io/nextcloud/nextcloud-dev-php83:latest
