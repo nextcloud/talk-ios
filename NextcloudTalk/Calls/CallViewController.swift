@@ -226,6 +226,7 @@ class CallViewController: UIViewController,
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        VoiceMessagePlayback.shared.stop()
 
         self.peerStore.onPeersChanged = { [weak self] removedRenderers in
             self?.peerStoreDidChangePeers(removedRenderers: removedRenderers)
