@@ -31,6 +31,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property NSInteger maxGifSize;
 @property NSInteger summaryThreshold;
 @property BOOL mobilePreloadChat;
+@property BOOL moderatorsEditMessages;
 @property NSInteger descriptionLength;
 @property NSInteger retentionEvent;
 @property NSInteger retentionPhone;
