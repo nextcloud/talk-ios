@@ -46,7 +46,7 @@ enum NewRoomOption: Int {
 
         self.getPossibleContacts()
 
-        self.navigationItem.searchController = searchController
+        self.setSearchController(searchController, inHeaderOf: self.tableView)
 
         NCAppBranding.styleViewController(self)
 

@@ -118,7 +118,17 @@ class GiphyPickerViewController: UIViewController {
         self.view.backgroundColor = .systemBackground
         // Not localized: "GIF" is a file format and "Giphy" a company name
         self.navigationItem.title = "GIF (Giphy)"
-        self.navigationItem.searchController = self.searchController
+        if NCUtils.isiOSAppOnMac() {
+            // On macOS, UIKit crashes when presenting a search controller from the navigation bar
+            let searchBar = UISearchBar()
+            searchBar.placeholder = self.searchController.searchBar.placeholder
+            searchBar.autocapitalizationType = .none
+            searchBar.autocorrectionType = .no
+            searchBar.delegate = self
+            self.navigationItem.titleView = searchBar
+        } else {
+            self.navigationItem.searchController = self.searchController
+        }
         // Keep the search bar reachable at all times, instead of having to scroll the grid
         // back to the top to refine the search term.
         self.navigationItem.hidesSearchBarWhenScrolling = false
@@ -390,6 +400,13 @@ extension GiphyPickerViewController: UISearchResultsUpdating, UISearchBarDelegat
     func updateSearchResults(for searchController: UISearchController) {
         let term = searchController.searchBar.text?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         self.searchTermDidChange(to: term)
+    }
+
+    func searchBar(_ searchBar: UISearchBar, textDidChange searchText: String) {
+        // Only the plain search bar on Mac, otherwise updateSearchResults handles it
+        guard NCUtils.isiOSAppOnMac() else { return }
+
+        self.searchTermDidChange(to: searchText.trimmingCharacters(in: .whitespacesAndNewlines))
     }
 
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {

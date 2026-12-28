@@ -24,7 +24,7 @@ class OpenConversationsTableViewController: UITableViewController, UISearchResul
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        self.navigationItem.searchController = searchController
+        self.setSearchController(searchController, inHeaderOf: self.tableView)
         NCAppBranding.styleViewController(self)
 
         self.navigationItem.title = NSLocalizedString("Open conversations", comment: "")

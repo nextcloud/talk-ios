@@ -33,6 +33,11 @@ class RoomSearchTableViewController: UITableViewController {
         self.tableView.estimatedRowHeight = UITableView.automaticDimension
         self.tableView.tableFooterView = UIView(frame: .zero)
 
+        // On macOS the results get no background, so the rooms list would show through
+        if NCUtils.isiOSAppOnMac() {
+            self.tableView.backgroundColor = .systemGroupedBackground
+        }
+
         // Align header's title to ContactsTableViewCell's label
         self.tableView.separatorInset = UIEdgeInsets(top: 0, left: 52, bottom: 0, right: 0)
         self.tableView.separatorInsetReference = .fromAutomaticInsets
