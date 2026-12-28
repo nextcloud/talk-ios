@@ -75,6 +75,7 @@ NSString * const NCRoomObjectTypeClassifiedPersist      = @"classified_persist";
     room.hiddenPinnedId = [[roomDict objectForKey:@"hiddenPinnedId"] integerValue];
     room.hasScheduledMessages = [[roomDict objectForKey:@"hasScheduledMessages"] boolValue];
     room.attributes = [[roomDict objectForKey:@"attributes"] integerValue];
+    room.muteUntil = [[roomDict objectForKey:@"muteUntil"] integerValue];
 
     // Only sent by servers with conversation-tags capability
     id tagIds = [roomDict objectForKey:@"tagIds"];

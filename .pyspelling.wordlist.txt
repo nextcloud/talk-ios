@@ -26,3 +26,5 @@ fullscreen
 GIFs
 Giphy
 jpg
+Unmute
+unmute

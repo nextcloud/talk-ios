@@ -269,6 +269,7 @@ class RoomSearchTableViewController: UITableViewController {
 
         // Set unread messages
         cell.setUnread(messages: room.unreadMessages, mentioned: room.shouldBeHighlightedAsDirectMention, groupMentioned: room.shouldBeHighlightedAsGroupMention)
+        cell.setMuted(room.isMuted)
 
         if room.unreadMessages > 0 {
             // When there are unread messages, we need to show the subtitle at the moment
