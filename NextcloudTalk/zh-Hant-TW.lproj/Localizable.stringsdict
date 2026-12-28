@@ -258,10 +258,8 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>ld</string>
-			<key>one</key>
-			<string>%ld day</string>
 			<key>other</key>
-			<string>%ld days</string>
+			<string>%ld 天</string>
 		</dict>
 	</dict>
 	<key>%ld hours</key>
