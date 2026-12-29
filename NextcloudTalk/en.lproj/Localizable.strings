@@ -2115,6 +2115,9 @@
 /* No comment provided by engineer. */
 "Rename tag" = "Rename tag";
 
+/* No comment provided by engineer. */
+"Reorder accounts" = "Reorder accounts";
+
 /* Replacement in case of out of office */
 "Replacement" = "Replacement";
 
@@ -2487,6 +2490,9 @@
 
 /* No comment provided by engineer. */
 "The certificate of this server has changed since you last accepted it. Do you want to connect to the server anyway?" = "The certificate of this server has changed since you last accepted it. Do you want to connect to the server anyway?";
+
+/* No comment provided by engineer. */
+"The order is used in the account menu and when swiping on the profile picture." = "The order is used in the account menu and when swiping on the profile picture.";
 
 /* No comment provided by engineer. */
 "The password is wrong" = "The password is wrong";

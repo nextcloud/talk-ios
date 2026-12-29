@@ -605,7 +605,7 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
 
             var inactiveAccounts: [UIMenuElement] = []
 
-            for account in NCDatabaseManager.sharedInstance().inactiveAccounts() {
+            for account in AccountOrder.orderedInactiveAccounts() {
                 let accountName = account.userDisplayName
                 var accountImage = NCAPIController.sharedInstance().userProfileImage(forAccount: account, withStyle: self.traitCollection.userInterfaceStyle)
 
@@ -684,6 +684,15 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
             }
 
             optionItems.append(addAccountOption)
+        }
+
+        if NCDatabaseManager.sharedInstance().inactiveAccounts().count > 1 {
+            let reorderAccountsOption = UIAction(title: NSLocalizedString("Reorder accounts", comment: ""), image: UIImage(systemName: "arrow.up.arrow.down")?.withTintColor(.secondaryLabel, renderingMode: .alwaysOriginal), identifier: nil) { [weak self] _ in
+                let navigationController = UINavigationController(rootViewController: AccountOrderViewController())
+                self?.present(navigationController, animated: true)
+            }
+
+            optionItems.append(reorderAccountsOption)
         }
 
         let openSettingsOption = UIAction(title: NSLocalizedString("Settings", comment: ""), image: UIImage(systemName: "gear")?.withTintColor(.secondaryLabel, renderingMode: .alwaysOriginal), identifier: nil) { _ in

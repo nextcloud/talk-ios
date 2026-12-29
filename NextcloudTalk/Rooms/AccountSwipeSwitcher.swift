@@ -13,7 +13,7 @@ enum AccountSwitchDirection {
 enum AccountSwitchOrder {
 
     /// The account after or before `current`, wrapping around at the ends.
-    /// - Parameter accountIds: the accounts in the order they were added.
+    /// - Parameter accountIds: the accounts in the order of `AccountOrder`.
     static func neighbour(of current: String, in accountIds: [String], direction: AccountSwitchDirection) -> String? {
         guard accountIds.count > 1, let index = accountIds.firstIndex(of: current) else { return nil }
 
@@ -116,7 +116,7 @@ final class AccountSwipeSwitcher: NSObject, UIGestureRecognizerDelegate {
     // MARK: - Switching
 
     private func accountIds() -> [String] {
-        return NCDatabaseManager.sharedInstance().allAccounts().map(\.accountId)
+        return AccountOrder.orderedAccounts().map(\.accountId)
     }
 
     @discardableResult
