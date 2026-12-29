@@ -1434,6 +1434,7 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
             profileButton.setImage(profileImage, for: .normal)
             // Used to distinguish between a "completely loaded" button (with a profile image) and the default gear one
             profileButton.accessibilityIdentifier = "LoadedProfileButton"
+            accountSwipeSwitcher.profileImageDidChange(on: profileButton)
         } else {
             profileButton.setImage(UIImage(systemName: "gear"), for: .normal)
             profileButton.contentMode = .center

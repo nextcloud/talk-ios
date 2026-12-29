@@ -38,4 +38,9 @@ final class UnitAccountSwitchOrderTest: XCTestCase {
         XCTAssertNil(AccountSwitchOrder.direction(forVerticalTranslation: 10, threshold: 24))
         XCTAssertNil(AccountSwitchOrder.direction(forVerticalTranslation: 0, threshold: 24))
     }
+
+    func testNewPictureComesFromWhereTheFingerCameFrom() {
+        XCTAssertEqual(AccountSwitchOrder.slideSubtype(for: .next), .fromBottom)
+        XCTAssertEqual(AccountSwitchOrder.slideSubtype(for: .previous), .fromTop)
+    }
 }
