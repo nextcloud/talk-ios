@@ -484,6 +484,10 @@ internal class NCCallController: NSObject, NCPeerConnectionDelegate, NCSignaling
 
             self.delegate?.callControllerDidEndCall(self)
         }
+
+        WebRTCCommon.shared.dispatch {
+            NCAudioController.shared.disableAudioSession()
+        }
     }
 
     public func isVideoEnabled() -> Bool {

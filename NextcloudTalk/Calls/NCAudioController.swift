@@ -92,6 +92,10 @@ public class NCAudioController: NSObject, RTCAudioSessionDelegate {
     public func disableAudioSession() {
         WebRTCCommon.shared.assertQueue()
 
+        // A session activated by CallKit is also deactivated by CallKit, doing it here as well would unbalance the activation count of WebRTC
+        let isActivatedByCallKit = self.rtcAudioSession.useManualAudio && self.rtcAudioSession.isAudioEnabled
+        guard self.rtcAudioSession.isActive, !isActivatedByCallKit else { return }
+
         self.rtcAudioSession.lockForConfiguration()
 
         do {
