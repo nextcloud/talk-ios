@@ -39,7 +39,7 @@ public class NCAudioController: NSObject, RTCAudioSessionDelegate {
         do {
             try self.rtcAudioSession.setConfiguration(configuration)
         } catch {
-            NCLog.log("Error setting audio configuration: \(error.localizedDescription)")
+            NCLog.log("Error setting initial audio configuration: \(error as NSError)")
         }
 
         self.rtcAudioSession.unlockForConfiguration()
@@ -51,6 +51,7 @@ public class NCAudioController: NSObject, RTCAudioSessionDelegate {
         super.init()
 
         self.rtcAudioSession.add(self)
+        NotificationCenter.default.addObserver(self, selector: #selector(audioSessionInterrupted(notification:)), name: AVAudioSession.interruptionNotification, object: nil)
 
         self.updateRouteInformation()
     }
@@ -81,7 +82,7 @@ public class NCAudioController: NSObject, RTCAudioSessionDelegate {
                 try self.rtcAudioSession.setConfiguration(configuration, active: true)
             }
         } catch {
-            NCLog.log("Error setting audio configuration: \(error.localizedDescription)")
+            self.logAudioSessionError(error)
         }
 
         self.rtcAudioSession.unlockForConfiguration()
@@ -101,7 +102,7 @@ public class NCAudioController: NSObject, RTCAudioSessionDelegate {
         do {
             try self.rtcAudioSession.setActive(false)
         } catch {
-            NCLog.log("Error setting audio configuration: \(error.localizedDescription)")
+            self.logAudioSessionError(error)
         }
 
         self.rtcAudioSession.unlockForConfiguration()
@@ -127,6 +128,7 @@ public class NCAudioController: NSObject, RTCAudioSessionDelegate {
 
         self.rtcAudioSession.audioSessionDidActivate(audioSession)
         self.rtcAudioSession.isAudioEnabled = true
+        NCLog.log("Audio session activated by CallKit (\(self.audioSessionState))")
 
         NotificationCenter.default.post(name: .AudioSessionWasActivatedByProvider, object: self)
     }
@@ -136,6 +138,32 @@ public class NCAudioController: NSObject, RTCAudioSessionDelegate {
 
         self.rtcAudioSession.audioSessionDidDeactivate(audioSession)
         self.rtcAudioSession.isAudioEnabled = false
+        NCLog.log("Audio session deactivated by CallKit (\(self.audioSessionState))")
+    }
+
+    // MARK: - Logging
+
+    private var audioSessionState: String {
+        return "active: \(self.rtcAudioSession.isActive), audio enabled: \(self.rtcAudioSession.isAudioEnabled)"
+    }
+
+    private func logAudioSessionError(_ error: Error) {
+        let error = error as NSError
+        let state = self.audioSessionState
+
+        // The application state is only accessible on the main thread
+        DispatchQueue.main.async {
+            let applicationState = UIApplication.shared.applicationState.rawValue
+            NCLog.log("Error setting audio configuration: \(error.localizedDescription) (domain: \(error.domain), code: \(error.code), \(state), application state: \(applicationState))")
+        }
+    }
+
+    func audioSessionInterrupted(notification: Notification) {
+        let type = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
+        let reason = notification.userInfo?[AVAudioSessionInterruptionReasonKey] as? UInt
+        let event = type == AVAudioSession.InterruptionType.began.rawValue ? "began" : "ended"
+
+        NCLog.log("Audio session interruption \(event) (reason: \(reason.map { "\($0)" } ?? "none"), \(self.audioSessionState))")
     }
 
     // MARK: RTCAudioSessionDelegate
