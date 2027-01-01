@@ -50,6 +50,7 @@ import Toast
 
     internal var replyMessageView: ReplyMessageView?
     internal var voiceMessagesPlayer: AVAudioPlayer?
+    private var voicePlaybackRate: Float = 1
     internal var interactingMessage: NCChatMessage?
     internal var lastMessageBeforeInteraction: IndexPath?
     internal var contextMenuActionBlock: (() -> Void)?
@@ -2461,10 +2462,25 @@ import Toast
               let player = try? AVAudioPlayer(data: data)
         else { return }
 
+        player.enableRate = true
+        player.rate = voicePlaybackRate
         self.voiceMessagesPlayer = player
         self.playerAudioFileStatus = fileStatus
         player.delegate = self
         self.playVoiceMessagePlayer()
+    }
+
+    private func cycleVoicePlaybackRate() {
+        guard let voiceMessagesPlayer else { return }
+
+        switch voicePlaybackRate {
+        case 1: voicePlaybackRate = 1.5
+        case 1.5: voicePlaybackRate = 2
+        default: voicePlaybackRate = 1
+        }
+
+        voiceMessagesPlayer.rate = voicePlaybackRate
+        checkVisibleCellAudioPlayers()
     }
 
     func playVoiceMessagePlayer() {
@@ -2546,7 +2562,12 @@ import Toast
                     else { continue }
 
                     if file.parameterId == playerAudioFileStatus.fileId, file.path == playerAudioFileStatus.filePath {
-                        cell.audioPlayerView?.setPlayerProgress(voiceMessagesPlayer.currentTime, isPlaying: voiceMessagesPlayer.isPlaying, maximumValue: voiceMessagesPlayer.duration)
+                        cell.audioPlayerView?.setPlayerProgress(
+                            voiceMessagesPlayer.currentTime,
+                            isPlaying: voiceMessagesPlayer.isPlaying,
+                            maximumValue: voiceMessagesPlayer.duration,
+                            playbackRate: voicePlaybackRate
+                        )
                         continue
                     }
 
@@ -3659,11 +3680,20 @@ import Toast
                 cell.delegate = self
                 cell.setup(for: message, inRoom: self.room, forThread: self.thread, withAccount: self.account)
 
+                cell.audioPlayerView?.onSpeedTap = { [weak self] in
+                    self?.cycleVoicePlaybackRate()
+                }
+
                 if let playerAudioFileStatus = self.playerAudioFileStatus,
                    let voiceMessagesPlayer = self.voiceMessagesPlayer {
 
                     if message.file().parameterId == playerAudioFileStatus.fileId, message.file().path == playerAudioFileStatus.filePath {
-                        cell.audioPlayerView?.setPlayerProgress(voiceMessagesPlayer.currentTime, isPlaying: voiceMessagesPlayer.isPlaying, maximumValue: voiceMessagesPlayer.duration)
+                        cell.audioPlayerView?.setPlayerProgress(
+                            voiceMessagesPlayer.currentTime,
+                            isPlaying: voiceMessagesPlayer.isPlaying,
+                            maximumValue: voiceMessagesPlayer.duration,
+                            playbackRate: voicePlaybackRate
+                        )
                     } else {
                         cell.audioPlayerView?.resetPlayer()
                     }

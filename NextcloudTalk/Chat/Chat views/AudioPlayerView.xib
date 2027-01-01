@@ -14,6 +14,8 @@
                 <outlet property="contentView" destination="iN0-l3-epB" id="WHP-2s-6Il"/>
                 <outlet property="durationLabel" destination="7vy-DL-v2I" id="gLr-z8-lYD"/>
                 <outlet property="playPauseButton" destination="weF-VJ-kQg" id="6O8-WK-cv9"/>
+                <outlet property="speedButton" destination="f5c-hQ-S5j" id="4lb-G8-Uri"/>
+                <outlet property="speedButtonWidth" destination="W1a-Kv-bZ3" id="9ea-m4-iNw"/>
                 <outlet property="slider" destination="Cgz-Rx-FyJ" id="TME-tZ-DL1"/>
             </connections>
         </placeholder>
@@ -32,7 +34,7 @@
                     <state key="normal" title="Button"/>
                     <buttonConfiguration key="configuration" style="plain" image="play.fill" catalog="system"/>
                 </button>
-                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="0:00 / 0:02" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7vy-DL-v2I">
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="751" text="0:00 / 0:02" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" minimumScaleFactor="0.75" translatesAutoresizingMaskIntoConstraints="NO" id="7vy-DL-v2I">
                     <rect key="frame" x="366" y="0.0" width="67" height="52"/>
                     <fontDescription key="fontDescription" type="system" pointSize="13"/>
                     <nil key="textColor"/>
@@ -40,7 +42,18 @@
                 </label>
                 <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="Cgz-Rx-FyJ">
                     <rect key="frame" x="58" y="11" width="302" height="31"/>
+                    <constraints>
+                        <constraint firstAttribute="width" relation="greaterThanOrEqual" priority="752" constant="56" id="REw-hK-iE2"/>
+                    </constraints>
                 </slider>
+                <button hidden="YES" opaque="NO" contentMode="scaleToFill" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="f5c-hQ-S5j">
+                    <rect key="frame" x="433" y="4" width="0.0" height="44"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="0.0" id="W1a-Kv-bZ3"/>
+                        <constraint firstAttribute="height" constant="44" id="yxn-9r-X3d"/>
+                    </constraints>
+                    <state key="normal" title="1×"/>
+                </button>
             </subviews>
             <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
             <constraints>
@@ -51,7 +64,9 @@
                 <constraint firstAttribute="bottom" secondItem="weF-VJ-kQg" secondAttribute="bottom" constant="4" id="Ms8-VQ-WhR"/>
                 <constraint firstItem="weF-VJ-kQg" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" constant="8" id="QBV-dj-HsA"/>
                 <constraint firstItem="7vy-DL-v2I" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="QFI-XE-9Fd"/>
-                <constraint firstAttribute="trailing" secondItem="7vy-DL-v2I" secondAttribute="trailing" constant="8" id="VnI-wM-6MZ"/>
+                <constraint firstItem="f5c-hQ-S5j" firstAttribute="centerY" secondItem="iN0-l3-epB" secondAttribute="centerY" id="HG1-Qw-bnc"/>
+                <constraint firstItem="f5c-hQ-S5j" firstAttribute="leading" secondItem="7vy-DL-v2I" secondAttribute="trailing" id="Dki-Lj-8Ye"/>
+                <constraint firstAttribute="trailing" secondItem="f5c-hQ-S5j" secondAttribute="trailing" constant="8" id="VnI-wM-6MZ"/>
                 <constraint firstItem="7vy-DL-v2I" firstAttribute="leading" secondItem="Cgz-Rx-FyJ" secondAttribute="trailing" constant="8" id="nHt-Db-jET"/>
             </constraints>
             <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
