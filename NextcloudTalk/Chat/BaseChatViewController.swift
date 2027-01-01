@@ -30,7 +30,6 @@ import Toast
                                                   QLPreviewControllerDataSource,
                                                   ShareConfirmationViewControllerDelegate,
                                                   AVAudioRecorderDelegate,
-                                                  AVAudioPlayerDelegate,
                                                   SystemMessageTableViewCellDelegate,
                                                   BaseChatTableViewCellDelegate,
                                                   UITableViewDataSourcePrefetching,
@@ -49,7 +48,14 @@ import Toast
     internal var dismissNotificationsOnViewWillDisappear = true
 
     internal var replyMessageView: ReplyMessageView?
-    internal var voiceMessagesPlayer: AVAudioPlayer?
+    // A chat presented inside a call must leave the call's audio session alone.
+    private lazy var voicePlayback: VoiceMessagePlayback = {
+        if (self as? ChatViewController)?.presentedInCall == true {
+            return VoiceMessagePlayback(managesAudioSession: false)
+        }
+        return .shared
+    }()
+
     internal var interactingMessage: NCChatMessage?
     internal var lastMessageBeforeInteraction: IndexPath?
     internal var contextMenuActionBlock: (() -> Void)?
@@ -108,9 +114,6 @@ import Toast
 
     private var isPreviewControllerShown: Bool = false
     private var previewControllerFilePath: String?
-
-    private var playerProgressTimer: Timer?
-    private var playerAudioFileStatus: NCChatFileStatus?
 
     private var photoPicker: PHPickerViewController?
 
@@ -490,12 +493,18 @@ import Toast
         super.viewWillAppear(animated)
 
         self.isVisible = true
+        NotificationCenter.default.addObserver(self, selector: #selector(refreshVoiceMessages), name: VoiceMessagePlayback.didChange, object: voicePlayback)
+        refreshVoiceMessages()
     }
 
     public override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
 
         self.isVisible = false
+        NotificationCenter.default.removeObserver(self, name: VoiceMessagePlayback.didChange, object: voicePlayback)
+        if voicePlayback !== VoiceMessagePlayback.shared {
+            voicePlayback.stop()
+        }
 
         if !self.textInputbar.isHidden {
             self.savePendingMessage()
@@ -2194,6 +2203,7 @@ import Toast
     func handleRecord(isRecording: Bool) {
         if isRecording {
             if let recorder = self.recorder, !recorder.isRecording {
+                voicePlayback.stop()
                 let session = AVAudioSession.sharedInstance()
                 try? session.setActive(true)
                 recorder.record()
@@ -2218,6 +2228,7 @@ import Toast
     }
 
     func setupAudioRecorder() {
+        voicePlayback.stop()
         guard let userDocumentDirectory = NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true).last,
               let outputFileURL = NSURL.fileURL(withPathComponents: [userDocumentDirectory, "voice-message-recording.m4a"])
         else { return }
@@ -2455,123 +2466,31 @@ import Toast
 
     // MARK: - Voice Message Player
 
-    func setupVoiceMessagePlayer(with fileStatus: NCChatFileStatus) {
-        guard let fileLocalPath = fileStatus.fileLocalPath,
-              let data = try? Data(contentsOf: URL(fileURLWithPath: fileLocalPath)),
-              let player = try? AVAudioPlayer(data: data)
-        else { return }
-
-        self.voiceMessagesPlayer = player
-        self.playerAudioFileStatus = fileStatus
-        player.delegate = self
-        self.playVoiceMessagePlayer()
+    private func voiceSource(for file: NCMessageFileParameter) -> VoiceMessagePlayback.Source {
+        .init(roomId: room.internalId, fileId: file.parameterId, path: file.path)
     }
 
-    func playVoiceMessagePlayer() {
-        self.setSpeakerAudioSession()
-        self.enableProximitySensor()
-
-        self.startVoiceMessagePlayerTimer()
-        self.voiceMessagesPlayer?.play()
-    }
-
-    func pauseVoiceMessagePlayer() {
-        self.disableProximitySensor()
-
-        self.stopVoiceMessagePlayerTimer()
-        self.voiceMessagesPlayer?.pause()
-        self.checkVisibleCellAudioPlayers()
-    }
-
-    func stopVoiceMessagePlayer() {
-        self.disableProximitySensor()
-
-        self.stopVoiceMessagePlayerTimer()
-        self.voiceMessagesPlayer?.stop()
-    }
-
-    func enableProximitySensor() {
-        NotificationCenter.default.addObserver(self, selector: #selector(sensorStateChange(notification:)), name: UIDevice.proximityStateDidChangeNotification, object: nil)
-        UIDevice.current.isProximityMonitoringEnabled = true
-    }
-
-    func disableProximitySensor() {
-        if UIDevice.current.proximityState == false {
-            // Only disable monitoring if proximity sensor state is not active.
-            // If not proximity sensor state is cached as active and next time we enable monitoring
-            // sensorStateChange won't be trigger until proximity sensor state changes to inactive.
-            NotificationCenter.default.removeObserver(self, name: UIDevice.proximityStateDidChangeNotification, object: nil)
-            UIDevice.current.isProximityMonitoringEnabled = false
-        }
-    }
-
-    func setSpeakerAudioSession() {
-        let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(AVAudioSession.Category.playback)
-        try? session.setActive(true)
-    }
-
-    func setVoiceChatAudioSession() {
-        let session = AVAudioSession.sharedInstance()
-        try? session.setCategory(AVAudioSession.Category.playAndRecord, mode: AVAudioSession.Mode.voiceChat)
-        try? session.setActive(true)
-    }
-
-    func sensorStateChange(notification: Notification) {
-        if UIDevice.current.proximityState {
-            self.setVoiceChatAudioSession()
-        } else {
-            self.pauseVoiceMessagePlayer()
-            self.setSpeakerAudioSession()
-            self.disableProximitySensor()
-        }
-    }
-
-    func checkVisibleCellAudioPlayers() {
-        guard let tableView = self.tableView,
-              let indexPaths = tableView.indexPathsForVisibleRows,
-              let playerAudioFileStatus = self.playerAudioFileStatus,
-              let voiceMessagesPlayer = self.voiceMessagesPlayer
-        else { return }
-
-        for indexPath in indexPaths {
-            let sectionDate = self.dateSections[indexPath.section]
-
-            if let messages = self.messages[sectionDate] {
-                let message = messages[indexPath.row]
-
-                if message.isVoiceMessage {
-                    guard let cell = tableView.cellForRow(at: indexPath) as? BaseChatTableViewCell,
-                          let file = message.file()
-                    else { continue }
-
-                    if file.parameterId == playerAudioFileStatus.fileId, file.path == playerAudioFileStatus.filePath {
-                        cell.audioPlayerView?.setPlayerProgress(voiceMessagesPlayer.currentTime, isPlaying: voiceMessagesPlayer.isPlaying, maximumValue: voiceMessagesPlayer.duration)
-                        continue
-                    }
-
-                    cell.audioPlayerView?.resetPlayer()
-                }
+    @objc private func refreshVoiceMessages() {
+        guard let tableView = self.tableView else { return }
+        for case let cell as BaseChatTableViewCell in tableView.visibleCells {
+            if let view = cell.audioPlayerView, let file = cell.message?.file() {
+                updateVoicePlayer(view, file: file)
             }
         }
     }
 
-    func startVoiceMessagePlayerTimer() {
-        self.stopVoiceMessagePlayerTimer()
-        self.playerProgressTimer = Timer.scheduledTimer(timeInterval: 0.05, target: self, selector: #selector(checkVisibleCellAudioPlayers), userInfo: nil, repeats: true)
-    }
+    private func updateVoicePlayer(_ view: AudioPlayerView, file: NCMessageFileParameter) {
+        guard voicePlayback.source == voiceSource(for: file), let player = voicePlayback.player else {
+            view.resetPlayer()
+            return
+        }
 
-    func stopVoiceMessagePlayerTimer() {
-        self.playerProgressTimer?.invalidate()
-        self.playerProgressTimer = nil
-    }
-
-    // MARK: - AVAudioPlayer Delegate
-
-    public func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-        self.stopVoiceMessagePlayerTimer()
-        self.checkVisibleCellAudioPlayers()
-        self.disableProximitySensor()
+        view.setPlayerProgress(
+            player.currentTime,
+            isPlaying: player.isPlaying,
+            maximumValue: player.duration,
+            playbackRate: voicePlayback.rate
+        )
     }
 
     // MARK: - Gesture recognizer
@@ -3659,16 +3578,11 @@ import Toast
                 cell.delegate = self
                 cell.setup(for: message, inRoom: self.room, forThread: self.thread, withAccount: self.account)
 
-                if let playerAudioFileStatus = self.playerAudioFileStatus,
-                   let voiceMessagesPlayer = self.voiceMessagesPlayer {
-
-                    if message.file().parameterId == playerAudioFileStatus.fileId, message.file().path == playerAudioFileStatus.filePath {
-                        cell.audioPlayerView?.setPlayerProgress(voiceMessagesPlayer.currentTime, isPlaying: voiceMessagesPlayer.isPlaying, maximumValue: voiceMessagesPlayer.duration)
-                    } else {
-                        cell.audioPlayerView?.resetPlayer()
+                if let view = cell.audioPlayerView, let file = message.file() {
+                    view.onSpeedTap = { [weak self] in
+                        self?.voicePlayback.cycleRate()
                     }
-                } else {
-                    cell.audioPlayerView?.resetPlayer()
+                    updateVoicePlayer(view, file: file)
                 }
 
                 return cell
@@ -4408,51 +4322,36 @@ import Toast
             return
         }
 
-        // Resume an already loaded voice message
-        if let voiceMessagesPlayer = self.voiceMessagesPlayer,
-           let playerAudioFileStatus = self.playerAudioFileStatus,
-           !voiceMessagesPlayer.isPlaying,
-           fileParameter.parameterId == playerAudioFileStatus.fileId,
-           fileParameter.path == playerAudioFileStatus.filePath {
-
-            self.playVoiceMessagePlayer()
+        let source = voiceSource(for: fileParameter)
+        if voicePlayback.source == source {
+            voicePlayback.play()
             return
         }
 
-        // Temporary voice messages are played from their local file
-        if let fileStatus = fileParameter.fileStatus,
-           let fileLocalPath = fileStatus.fileLocalPath,
-           FileManager.default.fileExists(atPath: fileLocalPath) {
-
-            self.setupVoiceMessagePlayer(with: fileStatus)
-            return
+        let request = voicePlayback.beginRequest()
+        let sender = message.actorDisplayName ?? ""
+        let conversation = room.displayName ?? ""
+        let title = sender.isEmpty || sender == conversation ? conversation : [sender, conversation].filter { !$0.isEmpty }.joined(separator: " · ")
+        let start: (NCChatFileStatus) -> Void = { [weak self] status in
+            self?.voicePlayback.start(request, source: source, title: title, file: status)
         }
 
-        self.downloadFile(for: message) { [weak self] fileStatus in
-            self?.setupVoiceMessagePlayer(with: fileStatus)
+        if let status = fileParameter.fileStatus,
+           let path = status.fileLocalPath, FileManager.default.fileExists(atPath: path) {
+            start(status)
+        } else {
+            downloadFile(for: message, completionHandler: start)
         }
     }
 
     public func cellWants(toPauseAudioFile fileParameter: NCMessageFileParameter) {
-        if let voiceMessagesPlayer = self.voiceMessagesPlayer,
-           let playerAudioFileStatus = self.playerAudioFileStatus,
-           voiceMessagesPlayer.isPlaying,
-           fileParameter.parameterId == playerAudioFileStatus.fileId,
-           fileParameter.path == playerAudioFileStatus.filePath {
-
-            self.pauseVoiceMessagePlayer()
-        }
+        guard voicePlayback.source == voiceSource(for: fileParameter) else { return }
+        voicePlayback.pause()
     }
 
     public func cellWants(toChangeProgress progress: CGFloat, fromAudioFile fileParameter: NCMessageFileParameter) {
-        if let playerAudioFileStatus = self.playerAudioFileStatus,
-           fileParameter.parameterId == playerAudioFileStatus.fileId,
-           fileParameter.path == playerAudioFileStatus.filePath {
-
-            self.pauseVoiceMessagePlayer()
-            self.voiceMessagesPlayer?.currentTime = progress
-            self.checkVisibleCellAudioPlayers()
-        }
+        guard voicePlayback.source == voiceSource(for: fileParameter) else { return }
+        voicePlayback.seek(to: progress)
     }
 
     // MARK: - LocationMessageTableViewCell

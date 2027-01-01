@@ -109,6 +109,7 @@ public class NCSettingsController: NSObject {
         let account = NCDatabaseManager.sharedInstance().talkAccount(forAccountId: accountId)
 
         if account == nil {
+            Task { @MainActor in VoiceMessagePlayback.shared.stop() }
             NCDatabaseManager.sharedInstance().createAccount(forUser: user, inServer: server)
             NCDatabaseManager.sharedInstance().setActiveAccountWithAccountId(accountId)
             NCKeyChainController.sharedInstance().setToken(token, forAccountId: accountId)
@@ -121,6 +122,7 @@ public class NCSettingsController: NSObject {
     }
 
     public func setActiveAccountWithAccountId(_ accountId: String) {
+        Task { @MainActor in VoiceMessagePlayback.shared.stop() }
         NCUserInterfaceController.sharedInstance().presentConversationsList()
         NCDatabaseManager.sharedInstance().setActiveAccountWithAccountId(accountId)
         NCDatabaseManager.sharedInstance().resetUnreadBadgeNumber(forAccountId: accountId)
@@ -404,6 +406,7 @@ public class NCSettingsController: NSObject {
             return
         }
 
+        Task { @MainActor in VoiceMessagePlayback.shared.stop() }
         // Both requests have to be started synchronously, the session manager and the account are removed right after
         NCAPIController.sharedInstance().unregisterDevice(forAccount: removingAccount, completionBlock: { error in
             if error == nil {

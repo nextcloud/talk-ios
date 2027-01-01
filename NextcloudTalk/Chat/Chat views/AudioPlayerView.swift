@@ -19,6 +19,24 @@ class AudioPlayerView: UIView {
     @IBOutlet weak var slider: UISlider!
     @IBOutlet weak var durationLabel: UILabel!
 
+    @IBOutlet private weak var speedButton: UIButton!
+    @IBOutlet private weak var speedButtonWidth: NSLayoutConstraint!
+
+    var onSpeedTap: (() -> Void)?
+    private var playbackRate: Float? {
+        didSet {
+            guard playbackRate != oldValue else { return }
+
+            speedButton.isHidden = playbackRate == nil
+            speedButtonWidth.constant = playbackRate == nil ? 0 : 44
+            if let playbackRate {
+                let title = playbackRate.formatted() + "×"
+                speedButton.setTitle(title, for: .normal)
+                speedButton.accessibilityValue = title
+            }
+        }
+    }
+
     var isPlaying: Bool = false
 
     public weak var delegate: AudioPlayerViewDelegate?
@@ -52,6 +70,12 @@ class AudioPlayerView: UIView {
             }
         }
 
+        speedButton.accessibilityLabel = NSLocalizedString("Playback speed", comment: "Voice message playback speed")
+        speedButton.titleLabel?.font = .monospacedDigitSystemFont(ofSize: 14, weight: .semibold)
+        speedButton.addAction(for: .touchUpInside) { [weak self] in
+            self?.onSpeedTap?()
+        }
+
         // Slider
         let thumbImage = UIImage(systemName: "circle.fill")?
                     .withConfiguration(UIImage.SymbolConfiguration(pointSize: 16))
@@ -72,16 +96,20 @@ class AudioPlayerView: UIView {
         self.addSubview(contentView)
     }
 
-    func setPlayerProgress(_ progress: CGFloat, isPlaying playing: Bool, maximumValue maxValue: CGFloat) {
+    func setPlayerProgress(_ progress: CGFloat, isPlaying playing: Bool, maximumValue maxValue: CGFloat, playbackRate: Float? = nil) {
+        self.playbackRate = playbackRate
         setPlayPauseButton(playing: playing)
         slider.isEnabled = true
-        slider.value = Float(progress)
-        slider.maximumValue = Float(maxValue)
+        if !slider.isTracking {
+            slider.maximumValue = Float(maxValue)
+            slider.value = Float(progress)
+        }
         setDurationLabel(progress: progress, duration: maxValue)
         slider.setNeedsLayout()
     }
 
     func resetPlayer() {
+        playbackRate = nil
         setPlayPauseButton(playing: false)
         slider.isEnabled = false
         slider.value = 0
