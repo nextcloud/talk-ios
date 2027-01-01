@@ -47,6 +47,7 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
     private var profileButton: UIButton!
     // Owned by profileButton, so it goes away whenever the button is rebuilt
     private weak var legacyBadge: UILabel?
+    private let accountSwipeSwitcher = AccountSwipeSwitcher()
     private var activeUserStatus: NCUserStatus?
     private var refreshRoomsTimer: Timer?
     private var nextRoomWithMentionIndexPath: IndexPath?
@@ -1390,6 +1391,7 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
         }
 
         self.navigationItem.leftBarButtonItem = settingsButton
+        accountSwipeSwitcher.attach(to: profileButton)
 
         updateProfileButtonImage()
         updateAccountPickerMenu()
@@ -1432,6 +1434,7 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
             profileButton.setImage(profileImage, for: .normal)
             // Used to distinguish between a "completely loaded" button (with a profile image) and the default gear one
             profileButton.accessibilityIdentifier = "LoadedProfileButton"
+            accountSwipeSwitcher.profileImageDidChange(on: profileButton)
         } else {
             profileButton.setImage(UIImage(systemName: "gear"), for: .normal)
             profileButton.contentMode = .center
