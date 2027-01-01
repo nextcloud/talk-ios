@@ -74,15 +74,17 @@ final class NCCertificate: NSObject {
 
     // MARK: - Alert
 
-    func presentViewControllerCertificate(withError error: Error, viewController: UIViewController?, delegate: NCCertificateDelegate?) {
-        guard let viewController else { return }
+    /// Returns false when no certificate can be offered, then the delegate is not called
+    @discardableResult
+    func presentViewControllerCertificate(withError error: Error, viewController: UIViewController?, delegate: NCCertificateDelegate?) -> Bool {
+        guard let viewController else { return false }
 
         // Only the certificate seen for the failed host is accepted, and only for that host
         let host = ((error as NSError).userInfo[NSURLErrorFailingURLErrorKey] as? URL)?.host
 
         guard let host, let certificateData = pendingCertificatesLock.withLock({ pendingCertificates[host.lowercased()] }) else {
             NSLog("[LOG] Untrusted certificate error without certificate or host")
-            return
+            return false
         }
 
         var certificateChanged = false
@@ -122,6 +124,8 @@ final class NCCertificate: NSObject {
 
             presentingViewController.present(alertController, animated: true)
         }
+
+        return true
     }
 
     // MARK: - Accepted certificates

@@ -3,114 +3,42 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
 
-import Foundation
 import NextcloudKit
+import NextcloudKitUI
+import SwiftUI
 
 @objc protocol LoginViewControllerDelegate: AnyObject {
     func loginViewControllerDidFinish()
 }
 
+/// Hosts the login of NextcloudKitUI, which runs login flow v2 and QR code logins
 @objcMembers
-class LoginViewController: UIViewController, UITextFieldDelegate, NCCertificateDelegate, DetailedOptionsSelectorTableViewControllerDelegate, AuthenticationViewControllerDelegate, QRScannerViewControllerDelegate {
+class LoginViewController: UIViewController, NCCertificateDelegate {
 
     weak var delegate: LoginViewControllerDelegate?
 
-    var authenticationViewController: AuthenticationViewController?
-    var importedNextcloudFilesAccounts: [NKShareAccounts.DataAccounts] = []
+    private var hostingController: UIHostingController<AnyView>?
+    private var certificateContinuation: CheckedContinuation<Bool?, Never>?
+    private let initialServerURL: String?
 
-    @IBOutlet weak var appLogoImageView: UIImageView!
-    @IBOutlet weak var serverTextField: UITextField!
-    @IBOutlet weak var activityIndicatorView: UIActivityIndicatorView!
-    @IBOutlet weak var serverLabel: UILabel!
-    @IBOutlet weak var loginButton: UIButton!
-    @IBOutlet weak var importAccountButton: UIButton!
-    @IBOutlet weak var qrCodeButton: UIButton!
-    @IBOutlet weak var cancelButton: UIButton!
+    private struct ServerValidationError: LocalizedError {
+        let errorDescription: String?
+    }
 
-    @IBAction func loginButtonPressed(_ sender: Any) {
-        startLoginProcess()
+    init(serverURL: String? = nil) {
+        initialServerURL = serverURL
+        super.init(nibName: nil, bundle: nil)
     }
-    @IBAction func importAccountButtonPressed(_ sender: Any) {
-        presentImportedAccountsSelector()
-    }
-    @IBAction func qrCodeButtonPressed(_ sender: Any) {
-        let qrScannerViewController = QRScannerViewController()
-        qrScannerViewController.delegate = self
-        present(qrScannerViewController, animated: true)
-    }
-    @IBAction func cancelButtonPressed(_ sender: Any) {
-        dismiss(animated: true)
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
     }
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        // Login view background color
         view.backgroundColor = NCAppBranding.brandColor()
-
-        // App logo
-        self.appLogoImageView.image = UIImage(named: "loginLogo")
-
-        // Server TextField
-        serverTextField.delegate = self
-        serverTextField.textColor = NCAppBranding.brandTextColor()
-        serverTextField.tintColor = NCAppBranding.brandTextColor()
-        serverTextField.layer.borderColor = NCAppBranding.brandTextColor().cgColor
-        serverTextField.layer.borderWidth = 1
-        serverTextField.layer.cornerRadius = 8
-        serverTextField.layer.masksToBounds = true
-        let paddingView = UIView(frame: CGRect(x: 0, y: 0, width: 10, height: 40))
-        serverTextField.leftView = paddingView
-        serverTextField.leftViewMode = .always
-        serverTextField.rightView = paddingView
-        serverTextField.rightViewMode = .always
-        serverTextField.attributedPlaceholder = NSAttributedString(
-            string: NSLocalizedString("Server address https://…", comment: ""),
-            attributes: [.foregroundColor: NCAppBranding.brandTextColor().withAlphaComponent(0.5)])
-        serverLabel.textColor = NCAppBranding.brandTextColor()
-        serverLabel.text = NSLocalizedString("This is the web address you use to access your server in your web browser.", comment: "")
-
-        // Login button
-        loginButton.setTitle(NSLocalizedString("Log in", comment: ""), for: .normal)
-
-        // QR code button
-        qrCodeButton.setTitle(NSLocalizedString("Scan QR code", comment: ""), for: .normal)
-        qrCodeButton.isHidden = !QRScannerViewController.isDataScannerSupported()
-
-        // Import account button
-        importAccountButton.setTitle(NSLocalizedString("Import account", comment: ""), for: .normal)
-
-        // Buttons style
-        [loginButton, qrCodeButton, importAccountButton].forEach { button in
-            button.backgroundColor = NCAppBranding.brandColor()
-            button.layer.borderColor = NCAppBranding.brandTextColor().cgColor
-            button.layer.cornerRadius = 12
-            button.layer.borderWidth = 1
-            button.clipsToBounds = true
-
-            // Highlighted style
-            button.setTitleColor(NCAppBranding.brandTextColor().withAlphaComponent(0.5), for: .highlighted)
-            if let buttonImage = button.image(for: .normal) {
-                button.setImage(buttonImage.withTintColor(NCAppBranding.brandTextColor().withAlphaComponent(0.5), renderingMode: .alwaysOriginal), for: .highlighted)
-            }
-        }
-
-        // Activity indicator
-        activityIndicatorView.color = NCAppBranding.brandTextColor()
-        activityIndicatorView.isHidden = true
-
-        // Cancel button
-        cancelButton.setTitle(NSLocalizedString("Cancel", comment: ""), for: .normal)
-        cancelButton.setTitleColor(NCAppBranding.brandTextColor(), for: .normal)
-        cancelButton.isHidden = !(multiAccountEnabled.boolValue && NCDatabaseManager.sharedInstance().numberOfAccounts() > 0)
-
-        // Check for Nextcloud Files app accounts
-        checkFilesAppAccounts()
-
-        // Add tap gesture recognizer to dismiss keyboard
-        view.addGestureRecognizer(
-            UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
-        )
+        showLogin(serverURL: initialServerURL)
     }
 
     override var preferredStatusBarStyle: UIStatusBarStyle {
@@ -121,250 +49,157 @@ class LoginViewController: UIViewController, UITextFieldDelegate, NCCertificateD
         return .portrait
     }
 
-    // MARK: - Certificate delegate
+    /// Replaces the login with one for this server, e.g. when opened from a login link
+    func showLogin(serverURL: String?) {
+        if let hostingController {
+            hostingController.willMove(toParent: nil)
+            hostingController.view.removeFromSuperview()
+            hostingController.removeFromParent()
+        }
 
-    func trustedCertificateAccepted() {
-        loginButtonPressed(self)
+        let serverAddressView = ServerAddressView(
+            backgroundColor: .constant(Color(uiColor: NCAppBranding.brandColor())),
+            brandImage: Image("loginLogo"),
+            sharedAccounts: filesAppAccounts(),
+            userAgent: NCAppBranding.userAgentForLogin(),
+            configuration: configuration(serverURL: serverURL)) { [weak self] host, name, password in
+                NCSettingsController.sharedInstance().addNewAccount(forUser: name, withToken: password, inServer: Self.talkServer(from: host))
+                self?.delegate?.loginViewControllerDidFinish()
+            }
+
+        // A new identity, otherwise SwiftUI keeps the state of the previous login
+        let hostingController = UIHostingController(rootView: AnyView(serverAddressView.id(serverURL)))
+        addChild(hostingController)
+        hostingController.view.frame = view.bounds
+        hostingController.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.addSubview(hostingController.view)
+        hostingController.didMove(toParent: self)
+        self.hostingController = hostingController
     }
 
-    // MARK: - UITextField delegate
+    private func configuration(serverURL: String?) -> LoginFlowConfiguration {
+        var configuration = LoginFlowConfiguration()
+        configuration.foregroundColor = Color(uiColor: NCAppBranding.brandTextColor())
+        configuration.serverAddressPrompt = NSLocalizedString("Server address https://…", comment: "")
+        configuration.serverAddressDescription = NSLocalizedString("This is the web address you use to access your server in your web browser.", comment: "")
+        configuration.initialServerAddress = serverURL
 
-    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
-        textField.resignFirstResponder()
-        startLoginProcess()
-        return true
+        if forceDomain.boolValue, let domainURL = URL(string: domain) {
+            configuration.enforcedServers = [.init(name: domain, url: domainURL)]
+        }
+
+        if multiAccountEnabled.boolValue, NCDatabaseManager.sharedInstance().numberOfAccounts() > 0 {
+            configuration.onCancel = { [weak self] in
+                self?.dismiss(animated: true)
+            }
+        }
+
+        configuration.onServerError = { [weak self] error, serverURL in
+            guard let self, error.kind == .secureConnection else { return .presentError }
+
+            switch await self.askToTrustCertificate(for: error) {
+            case true?: return .retry(serverURL)
+            case false?: return .cancel
+            case nil: return .presentError
+            }
+        }
+
+        configuration.validateServer = { serverURL in
+            try await Self.validateTalk(onServer: Self.talkServer(from: serverURL))
+        }
+
+        return configuration
     }
 
-    func dismissKeyboard() {
-        view.endEditing(true)
+    // MARK: - Server validation
+
+    private static func validateTalk(onServer server: String) async throws {
+        let (serverCapabilities, error) = await withCheckedContinuation { continuation in
+            NCAPIController.sharedInstance().getServerCapabilities(forServer: server) { serverCapabilities, error in
+                continuation.resume(returning: (serverCapabilities, error))
+            }
+        }
+
+        if let error {
+            throw ServerValidationError(errorDescription: error.underlyingError.localizedDescription)
+        }
+
+        guard let capabilities = serverCapabilities?["capabilities"] as? [String: Any],
+              let talk = capabilities["spreed"] as? [String: Any],
+              let features = talk["features"] as? [String], !features.isEmpty
+        else {
+            throw ServerValidationError(errorDescription: String(format: NSLocalizedString("It seems that %@ is not installed in your server.", comment: "It seems that {app name} is not installed in your server."), talkAppName))
+        }
+
+        guard features.contains(TalkCapability.minimumRequired.rawValue) else {
+            throw ServerValidationError(errorDescription: String(format: NSLocalizedString("Please update your server with the latest %@ version available.", comment: "Please update your server with the latest {app name} version available."), talkAppName))
+        }
     }
 
-    // MARK: - Login
+    /// Talk stores servers without a trailing slash and with a lowercased host
+    private static func talkServer(from url: URL) -> String {
+        var server = url.absoluteString
 
-    func startLoginProcess() {
-        guard let serverTextFieldText = serverTextField.text?.trimmingCharacters(in: .whitespaces),
-              !serverTextFieldText.isEmpty else {
-            serverTextField.becomeFirstResponder()
-            return
+        if var components = URLComponents(url: url, resolvingAgainstBaseURL: false) {
+            components.scheme = components.scheme?.lowercased()
+            components.host = components.host?.lowercased()
+            server = components.string ?? server
         }
 
-        startLoginProcess(serverURL: serverTextFieldText, user: nil)
+        while server.hasSuffix("/") {
+            server.removeLast()
+        }
+
+        return server
     }
 
-    func startLoginProcess(serverURL: String, user: String?) {
-        var normalizedServerURL = serverURL.lowercased()
+    // MARK: - Certificate
 
-        // Check whether baseUrl contain protocol. If not add https:// by default.
-        if !normalizedServerURL.hasPrefix("https://"), !normalizedServerURL.hasPrefix("http://") {
-            normalizedServerURL = "https://" + serverURL
-        }
+    /// Returns nil when there is no certificate to ask about
+    private func askToTrustCertificate(for error: NKError) async -> Bool? {
+        guard certificateContinuation == nil else { return nil }
 
-        // Remove trailing slash
-        if normalizedServerURL.hasSuffix("/") {
-            normalizedServerURL.removeLast()
-        }
+        return await withCheckedContinuation { continuation in
+            certificateContinuation = continuation
 
-        // Check if valid URL
-        if URL(string: normalizedServerURL) == nil {
-            showAlert(
-                title: NSLocalizedString("Invalid server address", comment: ""),
-                message: NSLocalizedString("Please check that you entered a valid server address.", comment: ""))
-            return
-        }
-
-        // Set normalized server URL string in text field
-        serverTextField.text = normalizedServerURL
-
-        // Remove stored cookies
-        HTTPCookieStorage.shared.cookies?.forEach { cookie in
-            HTTPCookieStorage.shared.deleteCookie(cookie)
-        }
-
-        // Start animating activity indicator
-        activityIndicatorView.startAnimating()
-        activityIndicatorView.isHidden = false
-
-        // Check if valid Nextcloud server
-        NCAPIController.sharedInstance().getServerCapabilities(forServer: normalizedServerURL) { serverCapabilities, error in
-            self.activityIndicatorView.stopAnimating()
-            self.activityIndicatorView.isHidden = true
-
-            if let error {
-                if error.underlyingError.code == NSURLErrorServerCertificateUntrusted {
-                    DispatchQueue.main.async {
-                        NCCertificate.shared
-                            .presentViewControllerCertificate(
-                                withError: error.underlyingError,
-                                viewController: self,
-                                delegate: self)
-                    }
-                } else {
-                    self.showServerNotFoundAlert(withError: error.underlyingError.localizedDescription)
-                }
-            } else {
-                if let serverCapabilities = serverCapabilities as? [String: Any], let capabilities = serverCapabilities["capabilities"] as? [String: Any] {
-                    if let talk = capabilities["spreed"] as? [String: Any], let features = talk["features"] as? [String], !features.isEmpty {
-                        if features.contains(TalkCapability.minimumRequired.rawValue) {
-                            self.presentAuthenticationViewController(serverURL: normalizedServerURL, user: nil)
-                        } else {
-                            self.showAlert(
-                                title: String(format: NSLocalizedString("%@ version not supported", comment: "{app name} version not supported"), talkAppName),
-                                message: String(format: NSLocalizedString("Please update your server with the latest %@ version available.", comment: "Please update your server with the latest {app name} version available."), talkAppName))
-                        }
-                    } else {
-                        self.showAlert(
-                            title: String(format: NSLocalizedString("%@ not installed", comment: "{app name} is not installed"), talkAppName),
-                            message: String(format: NSLocalizedString("It seems that %@ is not installed in your server.", comment: "It seems that {app name} is not installed in your server."), talkAppName))
-                    }
-                } else {
-                    self.showServerNotFoundAlert(withError: nil)
-                }
+            if !NCCertificate.shared.presentViewControllerCertificate(withError: error.error, viewController: self, delegate: self) {
+                certificateContinuation = nil
+                continuation.resume(returning: nil)
             }
         }
     }
 
-    func presentAuthenticationViewController(serverURL: String, user: String?) {
-        let authenticationVC = AuthenticationViewController(serverUrl: serverURL)
-        authenticationVC.delegate = self
-        authenticationVC.user = user
-        authenticationViewController = authenticationVC
+    func trustedCertificateAccepted() {
+        certificateContinuation?.resume(returning: true)
+        certificateContinuation = nil
+    }
 
-        let authenticationNC = UINavigationController(rootViewController: authenticationVC)
-        present(authenticationNC, animated: true)
+    func trustedCertificateDenied() {
+        certificateContinuation?.resume(returning: false)
+        certificateContinuation = nil
     }
 
     // MARK: - Files app accounts
 
-    func checkFilesAppAccounts() {
+    private func filesAppAccounts() -> [SharedAccount] {
         guard useAppsGroup.boolValue, NCUtils.isNextcloudAppInstalled(),
               let appsGroupFolderURL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appsGroupIdentifier),
               let filesAccounts = NKShareAccounts().getShareAccount(at: appsGroupFolderURL, application: UIApplication.shared)
-        else {
-            importAccountButton.isHidden = true
-            return
-        }
+        else { return [] }
 
         let talkAccounts = NCDatabaseManager.sharedInstance().allAccounts()
-        for fileAccount in filesAccounts {
-            var accountAlreadyIncluded = false
-            for talkAccount in talkAccounts {
-                if talkAccount.server.caseInsensitiveCompare(fileAccount.url) == .orderedSame,
-                   talkAccount.user.caseInsensitiveCompare(fileAccount.user) == .orderedSame {
-                    accountAlreadyIncluded = true
-                }
-            }
-            if !accountAlreadyIncluded {
-                importedNextcloudFilesAccounts.append(fileAccount)
-            }
-        }
 
-        importAccountButton.isHidden = importedNextcloudFilesAccounts.isEmpty
-    }
-
-    func presentImportedAccountsSelector() {
-        var importedAccounts = [DetailedOption]()
-        for filesAccount in importedNextcloudFilesAccounts {
-            let option = DetailedOption()
-            option.identifier = filesAccount.user
-            if let name = filesAccount.name, !name.isEmpty {
-                option.title = name
-            } else {
-                option.title = filesAccount.user
-            }
-            option.subtitle = filesAccount.url
-            option.image = filesAccount.image
-
-            importedAccounts.append(option)
-        }
-
-        let accountSelectorVC = DetailedOptionsSelectorTableViewController(accounts: importedAccounts, andStyle: .insetGrouped)
-        accountSelectorVC.title = NSLocalizedString("Import account", comment: "")
-        accountSelectorVC.delegate = self
-        let accountSelectorNC = NCNavigationController(rootViewController: accountSelectorVC)
-        self.present(accountSelectorNC, animated: true)
-    }
-
-    // MARK: - DetailedOptionSelector delegate
-
-    func detailedOptionsSelector(_ viewController: DetailedOptionsSelectorTableViewController, didSelectOptionWithIdentifier option: DetailedOption) {
-        dismiss(animated: true) {
-            self.presentAuthenticationViewController(serverURL: option.subtitle, user: option.identifier)
-        }
-    }
-
-    func detailedOptionsSelectorWasCancelled(_ viewController: DetailedOptionsSelectorTableViewController) {
-        dismiss(animated: true)
-    }
-
-    // MARK: - Alerts
-
-    func showAlert(title: String, message: String) {
-        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default, handler: {[weak self] _ in
-            self?.serverTextField.becomeFirstResponder()
-        }))
-        self.present(alert, animated: true)
-    }
-
-    func showServerNotFoundAlert(withError error: String?) {
-        if isBrandedApp.boolValue {
-            if let error {
-                self.showAlert(
-                    title: NSLocalizedString("Server not found", comment: ""),
-                    message: String(format: "%@\n%@", error, NSLocalizedString("Please check that you entered the correct server address.", comment: "")))
-
-            } else {
-                self.showAlert(
-                    title: NSLocalizedString("Server not found", comment: ""),
-                    message: NSLocalizedString("Please check that you entered the correct server address.", comment: ""))
-            }
-        } else {
-            if let error {
-                self.showAlert(
-                    title: NSLocalizedString("Nextcloud server not found", comment: ""),
-                    message: String(format: "%@\n%@", error, NSLocalizedString("Please check that you entered the correct Nextcloud server address.", comment: "")))
-
-            } else {
-                self.showAlert(
-                    title: NSLocalizedString("Nextcloud server not found", comment: ""),
-                    message: NSLocalizedString("Please check that you entered the correct Nextcloud server address.", comment: ""))
-            }
-        }
-    }
-
-    // MARK: - AuthenticationViewController delegate
-
-    func authenticationViewControllerDidFinish(_ viewController: AuthenticationViewController) {
-        if viewController == authenticationViewController {
-            delegate?.loginViewControllerDidFinish()
-        }
-    }
-
-    // MARK: - QRScannerViewControllerDelegate
-
-    func qrScanner(_ scanner: QRScannerViewController, didScanNextcloudLogin serverURL: String, user: String, password: String) {
-        NCSettingsController.sharedInstance().addNewAccount(forUser: user, withToken: password, inServer: serverURL)
-        delegate?.loginViewControllerDidFinish()
-    }
-
-    func qrScanner(_ scanner: QRScannerViewController, didScanNextcloudOnetimeLogin serverURL: String, user: String, onetimeToken: String) {
-        NotificationPresenter.shared().present(text: NSLocalizedString("Trying to login…", comment: "Waiting message when trying to login with QR code"))
-        NotificationPresenter.shared().displayActivityIndicator(true)
-
-        // We received a onetime login token and need to convert it to a permanent one. The token only allows to retrieve a permanent one, no other routes allowed
-        NCAPIController.sharedInstance().getAppPassword(forServer: serverURL, withUsername: user, andPassword: onetimeToken, isOnetimeToken: true) { [weak self] permanentAppToken in
-            NotificationPresenter.shared().dismiss()
-
-            guard let permanentAppToken else {
-                self?.showAlert(
-                    title: NSLocalizedString("Could not login with QR code", comment: ""),
-                    message: NSLocalizedString("The token might be used already or is expired. Please generate a new QR code and retry.", comment: ""))
-
-                return
+        return filesAccounts.compactMap { filesAccount in
+            let alreadyAdded = talkAccounts.contains {
+                $0.server.caseInsensitiveCompare(filesAccount.url) == .orderedSame && $0.user.caseInsensitiveCompare(filesAccount.user) == .orderedSame
             }
 
-            NCSettingsController.sharedInstance().addNewAccount(forUser: user, withToken: permanentAppToken, inServer: serverURL)
-            self?.delegate?.loginViewControllerDidFinish()
+            guard !alreadyAdded, let host = URL(string: filesAccount.url) else { return nil }
+
+            let name = filesAccount.name.flatMap { $0.isEmpty ? nil : $0 } ?? filesAccount.user
+            let image = filesAccount.image.map { Image(uiImage: $0) } ?? Image(systemName: "person.crop.circle")
+
+            return SharedAccount(name, user: filesAccount.user, on: host, with: image)
         }
     }
 }
