@@ -47,6 +47,7 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
     private var profileButton: UIButton!
     // Owned by profileButton, so it goes away whenever the button is rebuilt
     private weak var legacyBadge: UILabel?
+    private let accountSwipeSwitcher = AccountSwipeSwitcher()
     private var activeUserStatus: NCUserStatus?
     private var refreshRoomsTimer: Timer?
     private var nextRoomWithMentionIndexPath: IndexPath?
@@ -604,7 +605,7 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
 
             var inactiveAccounts: [UIMenuElement] = []
 
-            for account in NCDatabaseManager.sharedInstance().inactiveAccounts() {
+            for account in AccountOrder.orderedInactiveAccounts() {
                 let accountName = account.userDisplayName
                 var accountImage = NCAPIController.sharedInstance().userProfileImage(forAccount: account, withStyle: self.traitCollection.userInterfaceStyle)
 
@@ -683,6 +684,15 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
             }
 
             optionItems.append(addAccountOption)
+        }
+
+        if NCDatabaseManager.sharedInstance().inactiveAccounts().count > 1 {
+            let reorderAccountsOption = UIAction(title: NSLocalizedString("Reorder accounts", comment: ""), image: UIImage(systemName: "arrow.up.arrow.down")?.withTintColor(.secondaryLabel, renderingMode: .alwaysOriginal), identifier: nil) { [weak self] _ in
+                let navigationController = UINavigationController(rootViewController: AccountOrderViewController())
+                self?.present(navigationController, animated: true)
+            }
+
+            optionItems.append(reorderAccountsOption)
         }
 
         let openSettingsOption = UIAction(title: NSLocalizedString("Settings", comment: ""), image: UIImage(systemName: "gear")?.withTintColor(.secondaryLabel, renderingMode: .alwaysOriginal), identifier: nil) { _ in
@@ -1390,6 +1400,7 @@ class RoomsTableViewController: UITableViewController, NCCertificateDelegate, UI
         }
 
         self.navigationItem.leftBarButtonItem = settingsButton
+        accountSwipeSwitcher.attach(to: profileButton)
 
         updateProfileButtonImage()
         updateAccountPickerMenu()
